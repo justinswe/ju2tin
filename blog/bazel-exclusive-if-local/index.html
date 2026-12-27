@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Fixing exclusive-if-local on remote execution | Justin Fernbaugh</title>
+    <meta name="author" content="Justin Fernbaugh">
+    <meta name="color-scheme" content="dark light">
+    <meta name="description" content="The exclusive-if-local tag is documented to run tests in parallel when they&#39;re remote. In practice it ran them one at a time, same as exclusive, so I opened a PR to fix it.">
+    <link rel="canonical" href="https://ju2tin.com/blog/bazel-exclusive-if-local/">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Justin Fernbaugh">
+    <meta property="og:title" content="Fixing exclusive-if-local on remote execution | Justin Fernbaugh">
+    <meta property="og:description" content="The exclusive-if-local tag is documented to run tests in parallel when they&#39;re remote. In practice it ran them one at a time, same as exclusive, so I opened a PR to fix it.">
+    <meta property="og:url" content="https://ju2tin.com/blog/bazel-exclusive-if-local/">
+    <meta property="og:image" content="https://ju2tin.com/assets/v1/images/social-terminal.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta property="article:published_time" content="2026-12-26">
+    <link rel="alternate" type="application/rss+xml" title="Justin Fernbaugh's blog" href="/blog/index.xml">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/v1/images/favicon-32x32.png">
+    <link rel="apple-touch-icon" href="/assets/v1/images/apple-touch-icon.png">
+    <link rel="preload" href="/assets/v1/fonts/go-mono.woff2" as="font" type="font/woff2" crossorigin>
+    <style>@font-face{font-family:go mono;src:url(/assets/v1/fonts/go-mono.woff2)format("woff2");font-display:swap}@font-face{font-family:go mono;font-weight:700;src:url(/assets/v1/fonts/go-mono-bold.woff2)format("woff2");font-display:swap}:root{color-scheme:light dark;--bg:light-dark(#fafafa,#15191f);--fg:light-dark(#101010,#dcdcdc);--bold:light-dark(#000,#fff);--dim:light-dark(#686868,#9a9a9a);--line:light-dark(#b0b0b0,#4a5058);--link:light-dark(#0b62b8,#5aa9f5);--green:#00c200;--active:light-dark(#007a08,#00c200);--yellow:light-dark(#7d6b00,#c7c400);--cyan:light-dark(#007c7e,#00c5c7);--blue:light-dark(#2744c7,#a7abf2);--red:light-dark(#b43c2a,#dd7975);--string:light-dark(#00750a,#58e790);--lh:1.5rem}*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{scroll-padding-block:var(--lh)calc(var(--lh) * 3)}body{background:var(--bg);color:var(--fg);font:1rem/var(--lh)go mono,Monaco,Menlo,Consolas,monospace;font-variant-ligatures:none}code,pre,b,h1,h2,h3{font:inherit}b,h1,h2,h3,strong,dt{color:var(--bold);font-weight:700}ul,ol{list-style:none}img{display:block}a{color:var(--link);text-underline-offset:.2em}a:hover,a:focus-visible{outline:2px solid transparent;background:var(--fg);color:var(--bg);text-decoration:none}.dim,time{color:var(--dim)}.skip{position:fixed;z-index:2;top:0;left:0;transform:translateY(-100%);background:var(--fg);color:var(--bg)}.skip:focus{transform:none}.status{position:fixed;z-index:1;right:0;bottom:0;left:0;display:flex;overflow:hidden;background:var(--green);color:#14191e;white-space:nowrap}.status nav{display:flex;margin-right:auto}.status a{padding-inline:0 1ch;color:inherit;text-decoration:none}.status a:hover,.status a:focus-visible{background:#14191e;color:var(--green)}.status nav a::after{content:" ";white-space:pre}.status [aria-current]::after{content:"*"}.status [aria-current]{font-weight:700}.column:last-child{padding-bottom:calc(var(--lh) * 2)}.pane{padding:0 2ch var(--lh)}.pane>*+*{margin-top:var(--lh)}.title{display:flex;overflow:hidden;margin-inline:-2ch;align-items:center;gap:1ch;color:var(--dim);font-weight:400;white-space:nowrap}.title::before,.title::after{content:"";height:1px;background:var(--line)}.title::before{width:1ch}.title::after{flex:1}main:not(:hover) .active>.title,.pane:hover>.title,.pane:focus-within>.title{color:var(--active)}main:not(:hover) .active>.title::before,main:not(:hover) .active>.title::after,.pane:hover>.title::before,.pane:hover>.title::after{background:var(--active)}.double{max-width:40ch;overflow-wrap:anywhere;font-size:2rem;line-height:calc(var(--lh) * 2);letter-spacing:-.02em;text-wrap:balance}.prompt{overflow-wrap:anywhere}.prompt+:not(header){margin-top:0!important}.user{color:var(--cyan)}.dir{color:var(--blue)}.branch,.error{color:var(--red)}.cursor{display:inline-block;width:1ch;height:1.2em;border:1px solid var(--fg);vertical-align:-.25em}.whois{max-width:78ch}.whois dt,.whois dd{display:inline}.whois dt{color:var(--dim);font-weight:400}.whatis li,.work,.posts li{max-width:78ch}.whatis li+li,.posts li+li{margin-top:var(--lh)}.whatis h3{white-space:nowrap}.whatis h3 span{font-weight:400}.try{color:var(--bold);overflow-wrap:anywhere}.try::before{content:"% ";color:var(--dim)}.log li{display:grid;grid-template-columns:11ch minmax(0,1fr)}.commits li{grid-template-columns:8ch minmax(0,1fr)}.sha{justify-self:start;align-self:start;color:var(--yellow)}.work dd{padding-left:2ch}.counts li{white-space:pre}.cats{display:flex;max-width:64ch;gap:1ch}.cats img{width:100%;height:auto;image-rendering:pixelated}.cats a{display:block}.cats a:hover,.cats a:focus-visible{outline:2px solid var(--green)}.markdown{max-width:78ch;overflow-wrap:break-word}.markdown>*+*{margin-top:var(--lh)}.markdown h2::before{content:"## ";color:var(--dim);font-weight:400}.markdown h3::before{content:"### ";color:var(--dim);font-weight:400}.markdown ul{padding-left:2ch;list-style:"- "}.markdown ol{padding-left:4ch;list-style:decimal}.markdown li::marker{color:var(--dim)}.markdown li>*+:is(p,pre,.highlight),.markdown blockquote>*+*{margin-top:var(--lh)}.markdown blockquote{position:relative;padding-left:2ch;color:var(--dim)}.markdown blockquote::before{content:">";position:absolute;left:0}.markdown :not(pre)>code{color:var(--bold);overflow-wrap:anywhere}.markdown :not(pre)>code::before,.markdown :not(pre)>code::after{content:"`";color:var(--dim)}.markdown pre{white-space:pre-wrap;word-break:break-all}.markdown pre code::before{content:"```" attr(data-lang);display:block;color:var(--dim)}.markdown pre code::after{content:"```";display:block;color:var(--dim)}.markdown img{max-width:100%;height:auto}.markdown hr{border:0;border-top:1px solid var(--line)}.markdown table{display:block;overflow-x:auto;border-collapse:collapse}.markdown td code{white-space:nowrap}.markdown th,.markdown td{padding-inline:1ch;border:1px solid var(--line);text-align:left}.chroma [class^=k]{color:var(--bold);font-weight:700}.chroma [class^=s]{color:var(--string)}.chroma :is(.c,.c1,.cm){color:var(--dim)}.end{width:max-content;background:var(--fg);color:var(--bg)}#TableOfContents a::before{content:"## "}#TableOfContents a{color:var(--fg);text-decoration:none}#TableOfContents a:hover,#TableOfContents a:focus-visible{color:var(--bg)}@media(max-width:24rem){.status a{padding-inline:0}.status a:not([aria-current])::after{content:none}}@media(max-width:74.99rem){.contents{display:none}}@media(min-width:40rem){.whois{display:grid;grid-template-columns:34ch 1fr}.wide{grid-column:1/-1}.whatis li{display:grid;grid-template-columns:19ch minmax(0,1fr)}.posts li{display:grid;grid-template-columns:11ch minmax(0,1fr)}}@media(max-width:39.99rem){html{font-size:93.75%}.pane{padding-inline:1ch}.title{margin-inline:-1ch}.session,.clock{display:none}.status a{padding-block:.6rem}.status nav{width:100%;padding-left:1ch;flex-wrap:wrap;justify-content:space-between}.column:last-child{padding-bottom:calc(var(--lh) * 3)}}@media(min-width:75rem){main{display:grid;min-height:100vh;min-height:100dvh;grid-template-columns:minmax(0,82ch)minmax(0,1fr)}main:has(.side){grid-template-columns:minmax(0,90ch)minmax(0,1fr)}.column+.column{border-left:1px solid var(--line)}.side>:first-child{position:sticky;top:0}}</style>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to main content</a>
+    <header class="status">
+      <a class="session" href="/" aria-label="Home">[ju2tin]</a>
+      <nav aria-label="Main">
+        <a href="/">0:home</a>
+        <a href="/#projects">1:projects</a>
+        <a href="/#commits">2:commits</a>
+        <a href="/blog/" aria-current="true">3:blog</a>
+      </nav>
+      <span class="clock">"ju2tin.com" 26-Dec-26</span>
+    </header>
+    <main id="main">
+<div class="column">
+  <article class="pane active">
+    <p class="title" aria-hidden="true">bazel-exclusive-if-local.md</p>
+    <p class="prompt"><span aria-hidden="true"><span class="user">justin</span> <span class="dir">~/blog</span> % </span><b>less bazel-exclusive-if-local.md</b></p>
+
+    <header>
+      <h1 class="double">Fixing exclusive-if-local on remote execution</h1>
+      <p class="dim">Justin Fernbaugh, <time datetime="2026-12-26">December 26, 2026</time></p>
+      <p class="dim">tags: [<a href="/blog/tag/bazel/">bazel</a>, <a href="/blog/tag/java/">java</a>, <a href="/blog/tag/remote-execution/">remote-execution</a>, <a href="/blog/tag/open-source/">open-source</a>]</p>
+    </header>
+    <div class="markdown"><p>Bazel has a tag for tests that can&rsquo;t share a machine, whether that&rsquo;s because they bind to a fixed port, need a GPU, or use up most of the memory:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">sh_test</span><span class="p">(</span>
+</span></span><span class="line"><span class="cl">    <span class="n">name</span> <span class="o">=</span> <span class="s2">&#34;foo_test&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="n">srcs</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&#34;foo_test.sh&#34;</span><span class="p">],</span>
+</span></span><span class="line"><span class="cl">    <span class="n">tags</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&#34;exclusive&#34;</span><span class="p">],</span>
+</span></span><span class="line"><span class="cl"><span class="p">)</span>
+</span></span></code></pre></div><p>An <code>exclusive</code> test runs by itself, and always on the local machine. With remote execution that&rsquo;s a waste, since each test can be given its own worker and there&rsquo;s nothing left to conflict with. <code>exclusive-if-local</code> is supposed to cover this. Per the <a href="https://bazel.build/reference/be/common-definitions">docs</a>, it runs the test exclusively if it&rsquo;s executed locally, but in parallel if it&rsquo;s executed remotely.</p>
+<p>In practice it ran them one at a time in both cases. <a href="https://github.com/bazelbuild/bazel/issues/17834">Issue #17834</a> had been open for this since March 2023, with an example where a test using <code>--runs_per_test 10000</code> ran 16 at a time remotely, then dropped to 1 as soon as the tag was added.</p>
+<h2 id="impact">Impact</h2>
+<p>It&rsquo;s most noticeable when an invocation includes a lot of targets, ie a <code>//...</code> in CI. TLDR on the wall time, given enough remote workers:</p>
+<ul>
+<li>With the fix: <code>max(all tests)</code></li>
+<li>Without the fix: <code>max(other tests) + sum(exclusive-if-local tests)</code></li>
+</ul>
+<p>Anecdotally, implementing the fix in one repository made build and test 2.6 times as fast in wall time, although it varies dramatically based on usage. My argument on the PR was that if it couldn&rsquo;t be merged then the tag should be removed entirely, given that the docs described something it didn&rsquo;t do.</p>
+<h2 id="what-was-wrong">What was wrong</h2>
+<p>Before running tests Bazel splits them into three groups: parallel, exclusive, and exclusive if local. A method named <code>forceExclusiveIfLocalTestsInParallel()</code> then decides if the last group can run along with the parallel one. There was only a single implementation of that method and it returned <code>false</code>, so these tests ran one at a time regardless of whether remote execution was configured.</p>
+<h2 id="the-fix">The fix</h2>
+<p>Bazel was only asking the test strategy, which has no idea where a test is going to run. The spawn strategies do, since they&rsquo;re what runs an action in a local sandbox, on a remote worker, or both. EdSchouten had opened <a href="https://github.com/bazelbuild/bazel/pull/17854">a PR</a> back in 2023 to push the decision down into them, and I built on that in <a href="https://github.com/bazelbuild/bazel/pull/29758">#29758</a>.</p>
+<p>By default a spawn strategy answers <code>false</code>. The remote strategy answers <code>true</code>, but only if there&rsquo;s a remote executor configured, as with just a remote cache the tests are still running locally. One yes from any strategy that could run a test is enough, and that includes the remote side of dynamic execution (where Bazel races a local run against a remote one). The standard test strategy now always says <code>true</code>, which leaves it up to the spawn strategies.</p>
+<p>The caveat is that this answer applies to the whole build, whilst some of the tests in it can&rsquo;t run remotely at all. A test with both <code>exclusive-if-local</code> and <code>no-remote-exec</code> always runs locally, so in the parallel group it would be sharing the machine with everything else. Bazel already treated <code>exclusive-if-local</code> with <code>local</code> as <code>exclusive</code>, so I did the same for <code>no-remote</code> and <code>no-remote-exec</code>:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-java" data-lang="java"><span class="line"><span class="cl"><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">TargetUtils</span><span class="p">.</span><span class="na">isLocalTestRule</span><span class="p">(</span><span class="n">rule</span><span class="p">)</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">TargetUtils</span><span class="p">.</span><span class="na">isNoRemoteExecTestRule</span><span class="p">(</span><span class="n">rule</span><span class="p">))</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="n">exclusiveTests</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="n">configuredTarget</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="n">exclusiveIfLocalTests</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="n">configuredTarget</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span><span class="w">
+</span></span></span></code></pre></div><p>There was also some code that would have warned about forcing these tests to run in parallel. I took that out, given that running in parallel on remote workers is what the tag is for.</p>
+<p>My fix landed in November 2026 and is in Bazel 8.9.0 and 9.4.0. Earlier 8.x and 9.x releases, 9.3.3 included, still run these tests one at a time.</p>
+</div>
+    <p class="end">(END)</p>
+  </article>
+</div>
+<div class="column side">
+  <section class="pane contents" aria-labelledby="toc-title">
+    <h2 class="title" id="toc-title">contents</h2>
+    <p class="prompt"><span aria-hidden="true"><span class="user">justin</span> <span class="dir">~/blog</span> % </span><b>grep &#39;^## &#39; bazel-exclusive-if-local.md</b></p>
+
+    <nav id="TableOfContents">
+  <ul>
+    <li><a href="#impact">Impact</a></li>
+    <li><a href="#what-was-wrong">What was wrong</a></li>
+    <li><a href="#the-fix">The fix</a></li>
+  </ul>
+</nav>
+  </section>
+  <section class="pane" aria-labelledby="more-title">
+    <h2 class="title" id="more-title">more posts</h2>
+    <p class="prompt"><span aria-hidden="true"><span class="user">justin</span> <span class="dir">~/blog</span> % </span><b>grep -v bazel-exclusive-if-local posts.txt</b></p>
+
+    <ul class="log">
+      <li><time datetime="2026-12-26">2026-12-26</time> <a href="/blog/fast-cli/">Running fast.com speed tests from a terminal</a></li>
+      <li><time datetime="2026-12-26">2026-12-26</time> <a href="/blog/bazel-parallel-streamed-proto/">Speeding up bazel query on large repos</a></li>
+    </ul>
+  </section>
+</div>
+
+    </main>
+  </body>
+</html>

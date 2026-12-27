@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Blog on Justin Fernbaugh</title>
+		<link>https://ju2tin.com/blog/</link>
+		<description>Recent content in Blog on Justin Fernbaugh</description>
+		<generator>Hugo</generator>
+		<language>en-US</language>
+		
+		
+		
+		
+			<lastBuildDate>Sat, 26 Dec 2026 00:00:00 +0000</lastBuildDate>
+		
+			<atom:link href="https://ju2tin.com/blog/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Fixing exclusive-if-local on remote execution</title>
+				<link>https://ju2tin.com/blog/bazel-exclusive-if-local/</link>
+				<pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate>
+				<guid>https://ju2tin.com/blog/bazel-exclusive-if-local/</guid>
+				<description>&lt;p&gt;Bazel has a tag for tests that can&amp;rsquo;t share a machine, whether that&amp;rsquo;s because they bind to a fixed port, need a GPU, or use up most of the memory:&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-python&#34; data-lang=&#34;python&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;n&#34;&gt;sh_test&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    &lt;span class=&#34;n&#34;&gt;name&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;s2&#34;&gt;&amp;#34;foo_test&amp;#34;&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    &lt;span class=&#34;n&#34;&gt;srcs&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;p&#34;&gt;[&lt;/span&gt;&lt;span class=&#34;s2&#34;&gt;&amp;#34;foo_test.sh&amp;#34;&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;],&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    &lt;span class=&#34;n&#34;&gt;tags&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;p&#34;&gt;[&lt;/span&gt;&lt;span class=&#34;s2&#34;&gt;&amp;#34;exclusive&amp;#34;&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;],&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;p&#34;&gt;)&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;An &lt;code&gt;exclusive&lt;/code&gt; test runs by itself, and always on the local machine. With remote execution that&amp;rsquo;s a waste, since each test can be given its own worker and there&amp;rsquo;s nothing left to conflict with. &lt;code&gt;exclusive-if-local&lt;/code&gt; is supposed to cover this. Per the &lt;a href=&#34;https://bazel.build/reference/be/common-definitions&#34;&gt;docs&lt;/a&gt;, it runs the test exclusively if it&amp;rsquo;s executed locally, but in parallel if it&amp;rsquo;s executed remotely.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Running fast.com speed tests from a terminal</title>
+				<link>https://ju2tin.com/blog/fast-cli/</link>
+				<pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate>
+				<guid>https://ju2tin.com/blog/fast-cli/</guid>
+				<description>&lt;p&gt;&lt;a href=&#34;https://fast.com&#34;&gt;fast.com&lt;/a&gt; tests a connection by downloading from Netflix&amp;rsquo;s own servers. However, it needs a browser, which most servers don&amp;rsquo;t have, so I wrote &lt;a href=&#34;https://github.com/justinswe/fast-cli&#34;&gt;fast-cli&lt;/a&gt; to run the same measurement from a terminal:&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-sh&#34; data-lang=&#34;sh&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;curl -fsSL https://speedtest.ju2tin.dev &lt;span class=&#34;p&#34;&gt;|&lt;/span&gt; bash&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;There&amp;rsquo;s nothing else to install, just a single Go binary which supports ~10 Gigabit speeds. The script picks the release for Linux or macOS on amd64 or arm64, verifies it against that release&amp;rsquo;s SHA-256 sums, and runs it. To run it once without leaving anything behind:&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Speeding up bazel query on large repos</title>
+				<link>https://ju2tin.com/blog/bazel-parallel-streamed-proto/</link>
+				<pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate>
+				<guid>https://ju2tin.com/blog/bazel-parallel-streamed-proto/</guid>
+				<description>&lt;p&gt;One use for &lt;code&gt;bazel query&lt;/code&gt; in CI is working out which targets a change affects:&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-sh&#34; data-lang=&#34;sh&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;bazel query --output&lt;span class=&#34;o&#34;&gt;=&lt;/span&gt;streamed_proto //...&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;&lt;a href=&#34;https://github.com/bazelbuild/bazel/issues/24304&#34;&gt;Issue #24304&lt;/a&gt; is from a repository with about 700,000 targets, where this outputs 6.8 GB. Fetching external repos takes 16 seconds, parsing every &lt;code&gt;BUILD&lt;/code&gt; file takes 14, and evaluating the query takes another 4. Writing out the result takes 1 minute and 35 seconds, or 74% of the whole run.&lt;/p&gt;&#xA;&lt;p&gt;It&amp;rsquo;s that slow because everything in the last step happened on one thread. For each target Bazel would build a &lt;code&gt;Build.Target&lt;/code&gt; proto, serialize it, write it to the output stream, and only then start on the next one.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

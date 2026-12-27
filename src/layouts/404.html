@@ -1,0 +1,11 @@
+{{ define "main" }}
+<div class="column">
+  <section class="pane active" aria-labelledby="missing">
+    <p class="title" aria-hidden="true">zsh</p>
+    <h1 class="double" id="missing">Page not found</h1>
+    {{ partial "prompt.html" (dict "dir" "~/ju2tin" "branch" "master" "cmd" "bazel build //this:page") }}
+    <p><span class="error">ERROR:</span> no such package 'this': BUILD file not found</p>
+    <p>The address may have changed, or the page may no longer exist. <a href="/">Go to the home page</a>.</p>
+  </section>
+</div>
+{{ end }}

@@ -1,0 +1,10 @@
+<section class="pane" aria-labelledby="tags-title">
+  <h2 class="title" id="tags-title">tags</h2>
+  {{ partial "prompt.html" (dict "dir" "~/blog" "cmd" "sort tags.txt | uniq -c | sort -k1,1nr") }}
+  <ul class="counts">
+    {{- range site.Taxonomies.tags.ByCount }}
+    <li>{{ printf "%4d" .Count }} <a href="{{ .Page.RelPermalink }}">{{ .Page.Data.Term }}</a></li>
+    {{- end }}
+  </ul>
+  <p><a href="/blog/index.xml">index.xml</a> <span class="dim">(RSS)</span></p>
+</section>

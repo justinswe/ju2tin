@@ -1,0 +1,27 @@
+- name: fast-cli
+  section: 1
+  url: https://github.com/justinswe/fast-cli
+  about: the fast.com speed test as a single Go binary, with JSON output for scripts
+  try: curl -fsSL https://speedtest.ju2tin.dev | bash
+  post: /blog/fast-cli
+- name: rules_cloudrun
+  section: 7
+  url: https://github.com/justinswe/rules_cloudrun
+  about: Bazel rules that validate Cloud Run configuration at build time and pin images by digest
+  try: bazel build //web:manifest.render
+- name: ynab-mcp
+  section: 8
+  url: https://github.com/justinswe/ynab-mcp
+  about: MCP server that answers questions about a YNAB budget in plain language
+- name: discord-mcp
+  section: 8
+  url: https://github.com/justinswe/discord-mcp
+  about: MCP server for Discord messages, search, and history, also usable as a Go package
+- name: dns-controller
+  section: 8
+  url: https://github.com/justinswe/DNS-Controller
+  about: points Cloudflare DNS records at a home network's current public IP
+- name: std
+  section: 3
+  url: https://github.com/justinswe/std
+  about: Go packages for command-line tools, with stack-aware errors, graceful shutdown, and retries

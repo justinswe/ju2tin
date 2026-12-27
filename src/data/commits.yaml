@@ -1,0 +1,37 @@
+- sha: 94776af
+  date: 2026-11-05
+  repo: bazelbuild/bazel
+  subject: Fix exclusive-if-local limiting concurrency on remote exec
+  pr: 29758
+  post: /blog/bazel-exclusive-if-local
+- sha: 2fc7f37
+  date: 2026-10-02
+  repo: bazelbuild/bazel
+  subject: Optimize streamed proto query with parallel serialization
+  pr: 30959
+  post: /blog/bazel-parallel-streamed-proto
+- sha: 0f5e81d
+  date: 2026-08-27
+  repo: bazelbuild/bazel
+  subject: Check previous build's toplevel outputs in shouldTrustMetadata
+  pr: 30852
+- sha: 3de668f
+  date: 2026-02-15
+  repo: bazelbuild/bazel-central-registry
+  subject: pigz@8.bcr.1 for Bazel 9 Compatability
+  pr: 7538
+- sha: d5e8479
+  date: 2025-08-18
+  repo: aspect-build/rules_js
+  subject: "feat: js_image_layer allow configurable directory/file permissions"
+  pr: 2313
+- sha: ab478ef
+  date: 2024-01-24
+  repo: sous-chefs/postgresql
+  subject: Fix library/helpers.rb pulling different package names with multiple PG installations
+  pr: 765
+- sha: 5ec5681
+  date: 2024-01-05
+  repo: sous-chefs/postgresql
+  subject: Update yum GPG file location
+  pr: 767

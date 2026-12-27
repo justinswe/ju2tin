@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Running fast.com speed tests from a terminal | Justin Fernbaugh</title>
+    <meta name="author" content="Justin Fernbaugh">
+    <meta name="color-scheme" content="dark light">
+    <meta name="description" content="I rewrote the fast.com speed test in Go, for machines that don&#39;t have a browser. This covers how it decides on the number of connections and when to stop.">
+    <link rel="canonical" href="https://ju2tin.com/blog/fast-cli/">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Justin Fernbaugh">
+    <meta property="og:title" content="Running fast.com speed tests from a terminal | Justin Fernbaugh">
+    <meta property="og:description" content="I rewrote the fast.com speed test in Go, for machines that don&#39;t have a browser. This covers how it decides on the number of connections and when to stop.">
+    <meta property="og:url" content="https://ju2tin.com/blog/fast-cli/">
+    <meta property="og:image" content="https://ju2tin.com/assets/v1/images/social-terminal.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta property="article:published_time" content="2026-12-26">
+    <link rel="alternate" type="application/rss+xml" title="Justin Fernbaugh's blog" href="/blog/index.xml">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/v1/images/favicon-32x32.png">
+    <link rel="apple-touch-icon" href="/assets/v1/images/apple-touch-icon.png">
+    <link rel="preload" href="/assets/v1/fonts/go-mono.woff2" as="font" type="font/woff2" crossorigin>
+    <style>@font-face{font-family:go mono;src:url(/assets/v1/fonts/go-mono.woff2)format("woff2");font-display:swap}@font-face{font-family:go mono;font-weight:700;src:url(/assets/v1/fonts/go-mono-bold.woff2)format("woff2");font-display:swap}:root{color-scheme:light dark;--bg:light-dark(#fafafa,#15191f);--fg:light-dark(#101010,#dcdcdc);--bold:light-dark(#000,#fff);--dim:light-dark(#686868,#9a9a9a);--line:light-dark(#b0b0b0,#4a5058);--link:light-dark(#0b62b8,#5aa9f5);--green:#00c200;--active:light-dark(#007a08,#00c200);--yellow:light-dark(#7d6b00,#c7c400);--cyan:light-dark(#007c7e,#00c5c7);--blue:light-dark(#2744c7,#a7abf2);--red:light-dark(#b43c2a,#dd7975);--string:light-dark(#00750a,#58e790);--lh:1.5rem}*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{scroll-padding-block:var(--lh)calc(var(--lh) * 3)}body{background:var(--bg);color:var(--fg);font:1rem/var(--lh)go mono,Monaco,Menlo,Consolas,monospace;font-variant-ligatures:none}code,pre,b,h1,h2,h3{font:inherit}b,h1,h2,h3,strong,dt{color:var(--bold);font-weight:700}ul,ol{list-style:none}img{display:block}a{color:var(--link);text-underline-offset:.2em}a:hover,a:focus-visible{outline:2px solid transparent;background:var(--fg);color:var(--bg);text-decoration:none}.dim,time{color:var(--dim)}.skip{position:fixed;z-index:2;top:0;left:0;transform:translateY(-100%);background:var(--fg);color:var(--bg)}.skip:focus{transform:none}.status{position:fixed;z-index:1;right:0;bottom:0;left:0;display:flex;overflow:hidden;background:var(--green);color:#14191e;white-space:nowrap}.status nav{display:flex;margin-right:auto}.status a{padding-inline:0 1ch;color:inherit;text-decoration:none}.status a:hover,.status a:focus-visible{background:#14191e;color:var(--green)}.status nav a::after{content:" ";white-space:pre}.status [aria-current]::after{content:"*"}.status [aria-current]{font-weight:700}.column:last-child{padding-bottom:calc(var(--lh) * 2)}.pane{padding:0 2ch var(--lh)}.pane>*+*{margin-top:var(--lh)}.title{display:flex;overflow:hidden;margin-inline:-2ch;align-items:center;gap:1ch;color:var(--dim);font-weight:400;white-space:nowrap}.title::before,.title::after{content:"";height:1px;background:var(--line)}.title::before{width:1ch}.title::after{flex:1}main:not(:hover) .active>.title,.pane:hover>.title,.pane:focus-within>.title{color:var(--active)}main:not(:hover) .active>.title::before,main:not(:hover) .active>.title::after,.pane:hover>.title::before,.pane:hover>.title::after{background:var(--active)}.double{max-width:40ch;overflow-wrap:anywhere;font-size:2rem;line-height:calc(var(--lh) * 2);letter-spacing:-.02em;text-wrap:balance}.prompt{overflow-wrap:anywhere}.prompt+:not(header){margin-top:0!important}.user{color:var(--cyan)}.dir{color:var(--blue)}.branch,.error{color:var(--red)}.cursor{display:inline-block;width:1ch;height:1.2em;border:1px solid var(--fg);vertical-align:-.25em}.whois{max-width:78ch}.whois dt,.whois dd{display:inline}.whois dt{color:var(--dim);font-weight:400}.whatis li,.work,.posts li{max-width:78ch}.whatis li+li,.posts li+li{margin-top:var(--lh)}.whatis h3{white-space:nowrap}.whatis h3 span{font-weight:400}.try{color:var(--bold);overflow-wrap:anywhere}.try::before{content:"% ";color:var(--dim)}.log li{display:grid;grid-template-columns:11ch minmax(0,1fr)}.commits li{grid-template-columns:8ch minmax(0,1fr)}.sha{justify-self:start;align-self:start;color:var(--yellow)}.work dd{padding-left:2ch}.counts li{white-space:pre}.cats{display:flex;max-width:64ch;gap:1ch}.cats img{width:100%;height:auto;image-rendering:pixelated}.cats a{display:block}.cats a:hover,.cats a:focus-visible{outline:2px solid var(--green)}.markdown{max-width:78ch;overflow-wrap:break-word}.markdown>*+*{margin-top:var(--lh)}.markdown h2::before{content:"## ";color:var(--dim);font-weight:400}.markdown h3::before{content:"### ";color:var(--dim);font-weight:400}.markdown ul{padding-left:2ch;list-style:"- "}.markdown ol{padding-left:4ch;list-style:decimal}.markdown li::marker{color:var(--dim)}.markdown li>*+:is(p,pre,.highlight),.markdown blockquote>*+*{margin-top:var(--lh)}.markdown blockquote{position:relative;padding-left:2ch;color:var(--dim)}.markdown blockquote::before{content:">";position:absolute;left:0}.markdown :not(pre)>code{color:var(--bold);overflow-wrap:anywhere}.markdown :not(pre)>code::before,.markdown :not(pre)>code::after{content:"`";color:var(--dim)}.markdown pre{white-space:pre-wrap;word-break:break-all}.markdown pre code::before{content:"```" attr(data-lang);display:block;color:var(--dim)}.markdown pre code::after{content:"```";display:block;color:var(--dim)}.markdown img{max-width:100%;height:auto}.markdown hr{border:0;border-top:1px solid var(--line)}.markdown table{display:block;overflow-x:auto;border-collapse:collapse}.markdown td code{white-space:nowrap}.markdown th,.markdown td{padding-inline:1ch;border:1px solid var(--line);text-align:left}.chroma [class^=k]{color:var(--bold);font-weight:700}.chroma [class^=s]{color:var(--string)}.chroma :is(.c,.c1,.cm){color:var(--dim)}.end{width:max-content;background:var(--fg);color:var(--bg)}#TableOfContents a::before{content:"## "}#TableOfContents a{color:var(--fg);text-decoration:none}#TableOfContents a:hover,#TableOfContents a:focus-visible{color:var(--bg)}@media(max-width:24rem){.status a{padding-inline:0}.status a:not([aria-current])::after{content:none}}@media(max-width:74.99rem){.contents{display:none}}@media(min-width:40rem){.whois{display:grid;grid-template-columns:34ch 1fr}.wide{grid-column:1/-1}.whatis li{display:grid;grid-template-columns:19ch minmax(0,1fr)}.posts li{display:grid;grid-template-columns:11ch minmax(0,1fr)}}@media(max-width:39.99rem){html{font-size:93.75%}.pane{padding-inline:1ch}.title{margin-inline:-1ch}.session,.clock{display:none}.status a{padding-block:.6rem}.status nav{width:100%;padding-left:1ch;flex-wrap:wrap;justify-content:space-between}.column:last-child{padding-bottom:calc(var(--lh) * 3)}}@media(min-width:75rem){main{display:grid;min-height:100vh;min-height:100dvh;grid-template-columns:minmax(0,82ch)minmax(0,1fr)}main:has(.side){grid-template-columns:minmax(0,90ch)minmax(0,1fr)}.column+.column{border-left:1px solid var(--line)}.side>:first-child{position:sticky;top:0}}</style>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to main content</a>
+    <header class="status">
+      <a class="session" href="/" aria-label="Home">[ju2tin]</a>
+      <nav aria-label="Main">
+        <a href="/">0:home</a>
+        <a href="/#projects">1:projects</a>
+        <a href="/#commits">2:commits</a>
+        <a href="/blog/" aria-current="true">3:blog</a>
+      </nav>
+      <span class="clock">"ju2tin.com" 26-Dec-26</span>
+    </header>
+    <main id="main">
+<div class="column">
+  <article class="pane active">
+    <p class="title" aria-hidden="true">fast-cli.md</p>
+    <p class="prompt"><span aria-hidden="true"><span class="user">justin</span> <span class="dir">~/blog</span> % </span><b>less fast-cli.md</b></p>
+
+    <header>
+      <h1 class="double">Running fast.com speed tests from a terminal</h1>
+      <p class="dim">Justin Fernbaugh, <time datetime="2026-12-26">December 26, 2026</time></p>
+      <p class="dim">tags: [<a href="/blog/tag/go/">go</a>, <a href="/blog/tag/networking/">networking</a>, <a href="/blog/tag/cli/">cli</a>]</p>
+    </header>
+    <div class="markdown"><p><a href="https://fast.com">fast.com</a> tests a connection by downloading from Netflix&rsquo;s own servers. However, it needs a browser, which most servers don&rsquo;t have, so I wrote <a href="https://github.com/justinswe/fast-cli">fast-cli</a> to run the same measurement from a terminal:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">curl -fsSL https://speedtest.ju2tin.dev <span class="p">|</span> bash
+</span></span></code></pre></div><p>There&rsquo;s nothing else to install, just a single Go binary which supports ~10 Gigabit speeds. The script picks the release for Linux or macOS on amd64 or arm64, verifies it against that release&rsquo;s SHA-256 sums, and runs it. To run it once without leaving anything behind:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">curl -fsSL https://speedtest.ju2tin.dev <span class="p">|</span> bash -s -- --no-install
+</span></span></code></pre></div><p>I kept the measurement to the same logic as the fast.com web app, using the same constants.</p>
+<h2 id="servers-and-connections">Servers and connections</h2>
+<p>The web app keeps an API token in its JavaScript bundle, so <code>fast</code> loads the page, finds the bundle, and pulls the token out of it. If that doesn&rsquo;t work there&rsquo;s a built-in token to fall back on. After that it asks the fast.com API for five servers to test against.</p>
+<p>A single connection often can&rsquo;t fill a fast link, but opening eight on a slow one just has them competing with each other. So the test starts with one and adds more as the speed goes up:</p>
+<table>
+	<thead>
+			<tr>
+					<th>Measured speed</th>
+					<th>Connections</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>At the start</td>
+					<td>1</td>
+			</tr>
+			<tr>
+					<td>Over 0.5 Mbps</td>
+					<td>3</td>
+			</tr>
+			<tr>
+					<td>Over 10 Mbps</td>
+					<td>5</td>
+			</tr>
+			<tr>
+					<td>Over 50 Mbps</td>
+					<td>8</td>
+			</tr>
+	</tbody>
+</table>
+<p>The number of connections never goes back down during a measurement.</p>
+<h2 id="when-it-stops">When it stops</h2>
+<p>Every 150 ms, the data received on all of the connections gets merged into one sample. If two connections were busy at the same time then that time is only counted once, otherwise the overlap would inflate the elapsed time.</p>
+<p>While the speed is still climbing, the number shown is the speed over the last five samples. After the first drop it switches to the average from the peak onward, which settles down as more data comes in.</p>
+<p>Each transfer is done once at least 7 seconds have passed, the last six readings are within 2% of the current one, and the speed isn&rsquo;t rising anymore. On a connection that never settles it stops at 30 seconds.</p>
+<h2 id="latency">Latency</h2>
+<p>Latency on an idle line doesn&rsquo;t say much about how a video call will hold up during a large download, so <code>fast</code> measures it idle and under load. Loaded latency comes from pings sent during the transfer, and unloaded latency from pings on the quiet line after the download.</p>
+<p><code>--upload</code> measures the upload speed as well, and reports the loaded latency for each direction.</p>
+<h2 id="using-it-in-scripts">Using it in scripts</h2>
+<p><code>--json</code> prints a single object with the raw speeds, latencies, client details, and the servers that the API offered:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">fast --json <span class="p">|</span> jq .download_mbps
+</span></span></code></pre></div><p>A failed test exits with code 1 and a usage error exits with code 2.</p>
+</div>
+    <p class="end">(END)</p>
+  </article>
+</div>
+<div class="column side">
+  <section class="pane contents" aria-labelledby="toc-title">
+    <h2 class="title" id="toc-title">contents</h2>
+    <p class="prompt"><span aria-hidden="true"><span class="user">justin</span> <span class="dir">~/blog</span> % </span><b>grep &#39;^## &#39; fast-cli.md</b></p>
+
+    <nav id="TableOfContents">
+  <ul>
+    <li><a href="#servers-and-connections">Servers and connections</a></li>
+    <li><a href="#when-it-stops">When it stops</a></li>
+    <li><a href="#latency">Latency</a></li>
+    <li><a href="#using-it-in-scripts">Using it in scripts</a></li>
+  </ul>
+</nav>
+  </section>
+  <section class="pane" aria-labelledby="more-title">
+    <h2 class="title" id="more-title">more posts</h2>
+    <p class="prompt"><span aria-hidden="true"><span class="user">justin</span> <span class="dir">~/blog</span> % </span><b>grep -v fast-cli posts.txt</b></p>
+
+    <ul class="log">
+      <li><time datetime="2026-12-26">2026-12-26</time> <a href="/blog/bazel-exclusive-if-local/">Fixing exclusive-if-local on remote execution</a></li>
+      <li><time datetime="2026-12-26">2026-12-26</time> <a href="/blog/bazel-parallel-streamed-proto/">Speeding up bazel query on large repos</a></li>
+    </ul>
+  </section>
+</div>
+
+    </main>
+  </body>
+</html>
