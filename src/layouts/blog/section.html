@@ -1,0 +1,11 @@
+{{ define "main" }}
+<div class="column">
+  <section class="pane active" aria-labelledby="posts-title">
+    <p class="title" aria-hidden="true">blog</p>
+    <h1 class="double" id="posts-title">Blog</h1>
+    {{ partial "prompt.html" (dict "dir" "~/blog" "cmd" "cat posts.txt") }}
+    {{ partial "post-list.html" .RegularPages }}
+  </section>
+</div>
+<div class="column">{{ partial "tag-counts.html" . }}</div>
+{{ end }}

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {{- $title := cond .IsHome "Justin Fernbaugh" (printf "%s | Justin Fernbaugh" .Title) }}
+    {{- $description := .Description | default (printf "Posts by Justin Fernbaugh about %s." .Title) }}
+    <title>{{ $title }}</title>
+    <meta name="author" content="Justin Fernbaugh">
+    <meta name="color-scheme" content="dark light">
+    {{- if eq .Kind "404" }}
+    <meta name="robots" content="noindex">
+    {{- else }}
+    <meta name="description" content="{{ $description }}">
+    <link rel="canonical" href="{{ .Permalink }}">
+    <meta property="og:type" content="{{ cond .IsPage "article" "website" }}">
+    <meta property="og:site_name" content="Justin Fernbaugh">
+    <meta property="og:title" content="{{ $title }}">
+    <meta property="og:description" content="{{ $description }}">
+    <meta property="og:url" content="{{ .Permalink }}">
+    <meta property="og:image" content="{{ "/assets/v1/images/social-terminal.png" | absURL }}">
+    <meta name="twitter:card" content="summary_large_image">
+    {{- if .IsPage }}
+    <meta property="article:published_time" content="{{ .Date.Format "2006-01-02" }}">
+    {{- end }}
+    {{- end }}
+    <link rel="alternate" type="application/rss+xml" title="Justin Fernbaugh's blog" href="/blog/index.xml">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/v1/images/favicon-32x32.png">
+    <link rel="apple-touch-icon" href="/assets/v1/images/apple-touch-icon.png">
+    <link rel="preload" href="/assets/v1/fonts/go-mono.woff2" as="font" type="font/woff2" crossorigin>
+    <style>{{ (resources.Get "site.css" | minify).Content | safeCSS }}</style>
+  </head>
+  <body{{ if .IsHome }} itemscope itemtype="https://schema.org/Person"{{ end }}>
+    <a class="skip" href="#main">Skip to main content</a>
+    <header class="status">
+      <a class="session" href="/" aria-label="Home">[ju2tin]</a>
+      <nav aria-label="Main">
+        <a href="/"{{ if .IsHome }} aria-current="page"{{ end }}>0:home</a>
+        <a href="/#projects">1:projects</a>
+        <a href="/#commits">2:commits</a>
+        <a href="/blog/"{{ if eq .Section "blog" }} aria-current="true"{{ else if eq .Kind "term" }} aria-current="true"{{ end }}>3:blog</a>
+      </nav>
+      <span class="clock">"ju2tin.com" {{ site.Lastmod.Format "02-Jan-06" }}</span>
+    </header>
+    <main id="main">
+      {{- block "main" . }}{{ end }}
+    </main>
+  </body>
+</html>

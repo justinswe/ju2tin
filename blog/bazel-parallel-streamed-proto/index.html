@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Speeding up bazel query on large repos | Justin Fernbaugh</title>
+    <meta name="author" content="Justin Fernbaugh">
+    <meta name="color-scheme" content="dark light">
+    <meta name="description" content="On a repo with 700,000 targets, most of a bazel query went to writing the output on a single thread. I added an opt-in flag to spread that work across cores, and on a warm server it cut a 90,000 target query from 2 seconds to 0.44.">
+    <link rel="canonical" href="https://ju2tin.com/blog/bazel-parallel-streamed-proto/">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Justin Fernbaugh">
+    <meta property="og:title" content="Speeding up bazel query on large repos | Justin Fernbaugh">
+    <meta property="og:description" content="On a repo with 700,000 targets, most of a bazel query went to writing the output on a single thread. I added an opt-in flag to spread that work across cores, and on a warm server it cut a 90,000 target query from 2 seconds to 0.44.">
+    <meta property="og:url" content="https://ju2tin.com/blog/bazel-parallel-streamed-proto/">
+    <meta property="og:image" content="https://ju2tin.com/assets/v1/images/social-terminal.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta property="article:published_time" content="2026-12-26">
+    <link rel="alternate" type="application/rss+xml" title="Justin Fernbaugh's blog" href="/blog/index.xml">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/v1/images/favicon-32x32.png">
+    <link rel="apple-touch-icon" href="/assets/v1/images/apple-touch-icon.png">
+    <link rel="preload" href="/assets/v1/fonts/go-mono.woff2" as="font" type="font/woff2" crossorigin>
+    <style>@font-face{font-family:go mono;src:url(/assets/v1/fonts/go-mono.woff2)format("woff2");font-display:swap}@font-face{font-family:go mono;font-weight:700;src:url(/assets/v1/fonts/go-mono-bold.woff2)format("woff2");font-display:swap}:root{color-scheme:light dark;--bg:light-dark(#fafafa,#15191f);--fg:light-dark(#101010,#dcdcdc);--bold:light-dark(#000,#fff);--dim:light-dark(#686868,#9a9a9a);--line:light-dark(#b0b0b0,#4a5058);--link:light-dark(#0b62b8,#5aa9f5);--green:#00c200;--active:light-dark(#007a08,#00c200);--yellow:light-dark(#7d6b00,#c7c400);--cyan:light-dark(#007c7e,#00c5c7);--blue:light-dark(#2744c7,#a7abf2);--red:light-dark(#b43c2a,#dd7975);--string:light-dark(#00750a,#58e790);--lh:1.5rem}*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{scroll-padding-block:var(--lh)calc(var(--lh) * 3)}body{background:var(--bg);color:var(--fg);font:1rem/var(--lh)go mono,Monaco,Menlo,Consolas,monospace;font-variant-ligatures:none}code,pre,b,h1,h2,h3{font:inherit}b,h1,h2,h3,strong,dt{color:var(--bold);font-weight:700}ul,ol{list-style:none}img{display:block}a{color:var(--link);text-underline-offset:.2em}a:hover,a:focus-visible{outline:2px solid transparent;background:var(--fg);color:var(--bg);text-decoration:none}.dim,time{color:var(--dim)}.skip{position:fixed;z-index:2;top:0;left:0;transform:translateY(-100%);background:var(--fg);color:var(--bg)}.skip:focus{transform:none}.status{position:fixed;z-index:1;right:0;bottom:0;left:0;display:flex;overflow:hidden;background:var(--green);color:#14191e;white-space:nowrap}.status nav{display:flex;margin-right:auto}.status a{padding-inline:0 1ch;color:inherit;text-decoration:none}.status a:hover,.status a:focus-visible{background:#14191e;color:var(--green)}.status nav a::after{content:" ";white-space:pre}.status [aria-current]::after{content:"*"}.status [aria-current]{font-weight:700}.column:last-child{padding-bottom:calc(var(--lh) * 2)}.pane{padding:0 2ch var(--lh)}.pane>*+*{margin-top:var(--lh)}.title{display:flex;overflow:hidden;margin-inline:-2ch;align-items:center;gap:1ch;color:var(--dim);font-weight:400;white-space:nowrap}.title::before,.title::after{content:"";height:1px;background:var(--line)}.title::before{width:1ch}.title::after{flex:1}main:not(:hover) .active>.title,.pane:hover>.title,.pane:focus-within>.title{color:var(--active)}main:not(:hover) .active>.title::before,main:not(:hover) .active>.title::after,.pane:hover>.title::before,.pane:hover>.title::after{background:var(--active)}.double{max-width:40ch;overflow-wrap:anywhere;font-size:2rem;line-height:calc(var(--lh) * 2);letter-spacing:-.02em;text-wrap:balance}.prompt{overflow-wrap:anywhere}.prompt+:not(header){margin-top:0!important}.user{color:var(--cyan)}.dir{color:var(--blue)}.branch,.error{color:var(--red)}.cursor{display:inline-block;width:1ch;height:1.2em;border:1px solid var(--fg);vertical-align:-.25em}.whois{max-width:78ch}.whois dt,.whois dd{display:inline}.whois dt{color:var(--dim);font-weight:400}.whatis li,.work,.posts li{max-width:78ch}.whatis li+li,.posts li+li{margin-top:var(--lh)}.whatis h3{white-space:nowrap}.whatis h3 span{font-weight:400}.try{color:var(--bold);overflow-wrap:anywhere}.try::before{content:"% ";color:var(--dim)}.log li{display:grid;grid-template-columns:11ch minmax(0,1fr)}.commits li{grid-template-columns:8ch minmax(0,1fr)}.sha{justify-self:start;align-self:start;color:var(--yellow)}.work dd{padding-left:2ch}.counts li{white-space:pre}.cats{display:flex;max-width:64ch;gap:1ch}.cats img{width:100%;height:auto;image-rendering:pixelated}.cats a{display:block}.cats a:hover,.cats a:focus-visible{outline:2px solid var(--green)}.markdown{max-width:78ch;overflow-wrap:break-word}.markdown>*+*{margin-top:var(--lh)}.markdown h2::before{content:"## ";color:var(--dim);font-weight:400}.markdown h3::before{content:"### ";color:var(--dim);font-weight:400}.markdown ul{padding-left:2ch;list-style:"- "}.markdown ol{padding-left:4ch;list-style:decimal}.markdown li::marker{color:var(--dim)}.markdown li>*+:is(p,pre,.highlight),.markdown blockquote>*+*{margin-top:var(--lh)}.markdown blockquote{position:relative;padding-left:2ch;color:var(--dim)}.markdown blockquote::before{content:">";position:absolute;left:0}.markdown :not(pre)>code{color:var(--bold);overflow-wrap:anywhere}.markdown :not(pre)>code::before,.markdown :not(pre)>code::after{content:"`";color:var(--dim)}.markdown pre{white-space:pre-wrap;word-break:break-all}.markdown pre code::before{content:"```" attr(data-lang);display:block;color:var(--dim)}.markdown pre code::after{content:"```";display:block;color:var(--dim)}.markdown img{max-width:100%;height:auto}.markdown hr{border:0;border-top:1px solid var(--line)}.markdown table{display:block;overflow-x:auto;border-collapse:collapse}.markdown td code{white-space:nowrap}.markdown th,.markdown td{padding-inline:1ch;border:1px solid var(--line);text-align:left}.chroma [class^=k]{color:var(--bold);font-weight:700}.chroma [class^=s]{color:var(--string)}.chroma :is(.c,.c1,.cm){color:var(--dim)}.end{width:max-content;background:var(--fg);color:var(--bg)}#TableOfContents a::before{content:"## "}#TableOfContents a{color:var(--fg);text-decoration:none}#TableOfContents a:hover,#TableOfContents a:focus-visible{color:var(--bg)}@media(max-width:24rem){.status a{padding-inline:0}.status a:not([aria-current])::after{content:none}}@media(max-width:74.99rem){.contents{display:none}}@media(min-width:40rem){.whois{display:grid;grid-template-columns:34ch 1fr}.wide{grid-column:1/-1}.whatis li{display:grid;grid-template-columns:19ch minmax(0,1fr)}.posts li{display:grid;grid-template-columns:11ch minmax(0,1fr)}}@media(max-width:39.99rem){html{font-size:93.75%}.pane{padding-inline:1ch}.title{margin-inline:-1ch}.session,.clock{display:none}.status a{padding-block:.6rem}.status nav{width:100%;padding-left:1ch;flex-wrap:wrap;justify-content:space-between}.column:last-child{padding-bottom:calc(var(--lh) * 3)}}@media(min-width:75rem){main{display:grid;min-height:100vh;min-height:100dvh;grid-template-columns:minmax(0,82ch)minmax(0,1fr)}main:has(.side){grid-template-columns:minmax(0,90ch)minmax(0,1fr)}.column+.column{border-left:1px solid var(--line)}.side>:first-child{position:sticky;top:0}}</style>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to main content</a>
+    <header class="status">
+      <a class="session" href="/" aria-label="Home">[ju2tin]</a>
+      <nav aria-label="Main">
+        <a href="/">0:home</a>
+        <a href="/#projects">1:projects</a>
+        <a href="/#commits">2:commits</a>
+        <a href="/blog/" aria-current="true">3:blog</a>
+      </nav>
+      <span class="clock">"ju2tin.com" 26-Dec-26</span>
+    </header>
+    <main id="main">
+<div class="column">
+  <article class="pane active">
+    <p class="title" aria-hidden="true">bazel-parallel-streamed-proto.md</p>
+    <p class="prompt"><span aria-hidden="true"><span class="user">justin</span> <span class="dir">~/blog</span> % </span><b>less bazel-parallel-streamed-proto.md</b></p>
+
+    <header>
+      <h1 class="double">Speeding up bazel query on large repos</h1>
+      <p class="dim">Justin Fernbaugh, <time datetime="2026-12-26">December 26, 2026</time></p>
+      <p class="dim">tags: [<a href="/blog/tag/bazel/">bazel</a>, <a href="/blog/tag/java/">java</a>, <a href="/blog/tag/open-source/">open-source</a>]</p>
+    </header>
+    <div class="markdown"><p>One use for <code>bazel query</code> in CI is working out which targets a change affects:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">bazel query --output<span class="o">=</span>streamed_proto //...
+</span></span></code></pre></div><p><a href="https://github.com/bazelbuild/bazel/issues/24304">Issue #24304</a> is from a repository with about 700,000 targets, where this outputs 6.8 GB. Fetching external repos takes 16 seconds, parsing every <code>BUILD</code> file takes 14, and evaluating the query takes another 4. Writing out the result takes 1 minute and 35 seconds, or 74% of the whole run.</p>
+<p>It&rsquo;s that slow because everything in the last step happened on one thread. For each target Bazel would build a <code>Build.Target</code> proto, serialize it, write it to the output stream, and only then start on the next one.</p>
+<p>I picked up where <a href="https://github.com/bazelbuild/bazel/pull/24305">an earlier PR</a> had left off, and in <a href="https://github.com/bazelbuild/bazel/pull/30959">#30959</a> added an opt-in flag to serialize the targets in parallel:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">bazel query --output<span class="o">=</span>streamed_proto <span class="se">\
+</span></span></span><span class="line"><span class="cl">  --experimental_parallel_streamed_proto_output //...
+</span></span></code></pre></div><h2 id="benchmarks">Benchmarks</h2>
+<p>Take these with a grain of salt given they can vary. I ran them on a 12 core M3 Mac across 10 runs, while the PR was in review:</p>
+<table>
+	<thead>
+			<tr>
+					<th>Query</th>
+					<th>Server</th>
+					<th>Serial</th>
+					<th>Parallel</th>
+					<th>Change</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>//...</code></td>
+					<td>warm</td>
+					<td>2.03s</td>
+					<td>0.44s</td>
+					<td>-78.3%</td>
+			</tr>
+			<tr>
+					<td><code>//...</code></td>
+					<td>cold</td>
+					<td>12.89s</td>
+					<td>11.80s</td>
+					<td>-8.4%</td>
+			</tr>
+			<tr>
+					<td><code>deps(//...)</code></td>
+					<td>warm</td>
+					<td>4.07s</td>
+					<td>2.00s</td>
+					<td>-51.0%</td>
+			</tr>
+			<tr>
+					<td><code>deps(//...)</code></td>
+					<td>cold</td>
+					<td>20.65s</td>
+					<td>19.28s</td>
+					<td>-6.7%</td>
+			</tr>
+	</tbody>
+</table>
+<p>For reference <code>//...</code> was 90,409 targets, and <code>deps(//...)</code> was 358,480. A cold server has to load every package first, and the flag does nothing for that part.</p>
+<h2 id="how-it-works">How it works</h2>
+<p>Building and serializing a proto can happen on any thread. The writing, however, has to stay on one thread, as whatever is reading the output expects the same bytes in the same order as before.</p>
+<p>Targets are split into chunks of 50, and a fixed pool with one thread per available processor turns each chunk into a byte array. The query thread does all of the writing and always takes the oldest chunk first:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-java" data-lang="java"><span class="line"><span class="cl"><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">List</span><span class="o">&lt;</span><span class="n">Target</span><span class="o">&gt;</span><span class="w"> </span><span class="n">targets</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">Iterables</span><span class="p">.</span><span class="na">partition</span><span class="p">(</span><span class="n">partialResult</span><span class="p">,</span><span class="w"> </span><span class="n">TARGETS_PER_CHUNK</span><span class="p">))</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">pendingChunks</span><span class="p">.</span><span class="na">size</span><span class="p">()</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">MAX_PENDING_CHUNKS</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="n">writeChunk</span><span class="p">(</span><span class="n">pendingChunks</span><span class="p">.</span><span class="na">removeFirst</span><span class="p">());</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="n">pendingChunks</span><span class="p">.</span><span class="na">addLast</span><span class="p">(</span><span class="n">executor</span><span class="p">.</span><span class="na">submit</span><span class="p">(()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">serializeChunk</span><span class="p">(</span><span class="n">targets</span><span class="p">)));</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">pendingChunks</span><span class="p">.</span><span class="na">isEmpty</span><span class="p">())</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="n">writeChunk</span><span class="p">(</span><span class="n">pendingChunks</span><span class="p">.</span><span class="na">removeFirst</span><span class="p">());</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span><span class="w">
+</span></span></span></code></pre></div><p>If a later chunk finishes early it sits in the queue until everything ahead of it has been written.</p>
+<p>The queue also puts a cap on memory. It holds at most two chunks per worker, and once it&rsquo;s full the loop has to write the oldest one before submitting another. So when the output is slow, Bazel stops reading new targets instead of piling up finished work.</p>
+<p>I went with 50 since that comes out to roughly 0.5 MB at the average target size in the issue, which is large enough to be worth scheduling a task for. The earlier PR used chunks of around 5 MB, and a full queue of those would take up ten times the memory. Workers also return bytes rather than finished protos, since that leaves fewer live objects in memory while a chunk waits its turn.</p>
+<p>The byte arrays aren&rsquo;t presized either. During the benchmark runs I couldn&rsquo;t find enough overlap in the sizes to warrant it, and any fixed value like 512 KiB would be over-sized in the vast majority of cases.</p>
+<h2 id="caveats">Caveats</h2>
+<p>I left queries with <code>--proto:rule_classes</code> running serially. That option attaches the rule class details to the first rule of each class in the stream, so workers building targets at the same time would be racing over which one is first. When it&rsquo;s set the query falls back to the original code.</p>
+<p>Most of the PR is tests. They check that the output is byte-identical to the serial version, and cover workers finishing out of order, I/O and serialization errors, interruption, and thread cleanup. If anything does fail, the pending chunks are cancelled and the original error is the one reported.</p>
+<p>The flag is off by default. It landed in October 2026 and is available from Bazel 9.4.0.</p>
+</div>
+    <p class="end">(END)</p>
+  </article>
+</div>
+<div class="column side">
+  <section class="pane contents" aria-labelledby="toc-title">
+    <h2 class="title" id="toc-title">contents</h2>
+    <p class="prompt"><span aria-hidden="true"><span class="user">justin</span> <span class="dir">~/blog</span> % </span><b>grep &#39;^## &#39; bazel-parallel-streamed-proto.md</b></p>
+
+    <nav id="TableOfContents">
+  <ul>
+    <li><a href="#benchmarks">Benchmarks</a></li>
+    <li><a href="#how-it-works">How it works</a></li>
+    <li><a href="#caveats">Caveats</a></li>
+  </ul>
+</nav>
+  </section>
+  <section class="pane" aria-labelledby="more-title">
+    <h2 class="title" id="more-title">more posts</h2>
+    <p class="prompt"><span aria-hidden="true"><span class="user">justin</span> <span class="dir">~/blog</span> % </span><b>grep -v bazel-parallel-streamed-proto posts.txt</b></p>
+
+    <ul class="log">
+      <li><time datetime="2026-12-26">2026-12-26</time> <a href="/blog/bazel-exclusive-if-local/">Fixing exclusive-if-local on remote execution</a></li>
+      <li><time datetime="2026-12-26">2026-12-26</time> <a href="/blog/fast-cli/">Running fast.com speed tests from a terminal</a></li>
+    </ul>
+  </section>
+</div>
+
+    </main>
+  </body>
+</html>

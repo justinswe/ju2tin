@@ -1,1224 +1,199 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Justin Fernbaugh | Infrastructure &amp; Software Engineer</title>
-    <meta
-      name="description"
-      content="Justin Fernbaugh is an infrastructure and software engineer working on distributed systems, build tooling, and cloud infrastructure."
-    />
-    <meta name="author" content="Justin Fernbaugh" />
-    <link rel="canonical" href="https://ju2tin.com/" />
-
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Justin Fernbaugh" />
-    <meta
-      property="og:title"
-      content="Justin Fernbaugh | Infrastructure &amp; Software Engineer"
-    />
-    <meta
-      property="og:description"
-      content="Infrastructure, software engineering, distributed systems, build tooling, and cloud infrastructure."
-    />
-    <meta property="og:url" content="https://ju2tin.com/" />
-    <meta
-      property="og:image"
-      content="https://ju2tin.com/assets/v1/images/social-preview.jpg"
-    />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta
-      property="og:image:alt"
-      content="Justin Fernbaugh, Infrastructure and Software Engineer"
-    />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta
-      name="twitter:title"
-      content="Justin Fernbaugh | Infrastructure &amp; Software Engineer"
-    />
-    <meta
-      name="twitter:description"
-      content="Infrastructure, software engineering, and distributed systems."
-    />
-    <meta
-      name="twitter:image"
-      content="https://ju2tin.com/assets/v1/images/social-preview.jpg"
-    />
-    <meta
-      name="twitter:image:alt"
-      content="Justin Fernbaugh, Infrastructure and Software Engineer"
-    />
-
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="32x32"
-      href="assets/v1/images/favicon-32x32.png"
-    />
-    <link rel="apple-touch-icon" href="assets/v1/images/apple-touch-icon.png" />
-    <style>
-      :root {
-        --background: #f7f8fa;
-        --surface: #ffffff;
-        --ink: #10213b;
-        --muted: #526176;
-        --border: #d9e0e8;
-        --accent: #1557d6;
-        --accent-dark: #0b42ad;
-        --mono:
-          ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
-          "Liberation Mono", monospace;
-        --sans:
-          system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      }
-
-      *,
-      *::before,
-      *::after {
-        box-sizing: border-box;
-      }
-
-      html {
-        scroll-padding-top: 4.5rem;
-      }
-
-      body {
-        margin: 0;
-        background: var(--background);
-        color: var(--ink);
-        font-family: var(--sans);
-        font-size: 1rem;
-        line-height: 1.65;
-        text-rendering: optimizeLegibility;
-      }
-
-      img,
-      svg {
-        display: block;
-      }
-
-      img {
-        max-width: 100%;
-        height: auto;
-      }
-
-      a {
-        color: var(--accent);
-        text-decoration-thickness: 0.09em;
-        text-underline-offset: 0.18em;
-      }
-
-      a:hover {
-        color: var(--accent-dark);
-      }
-
-      a:focus-visible {
-        border-radius: 0.2rem;
-        outline: 0.2rem solid var(--accent);
-        outline-offset: 0.2rem;
-      }
-
-      h1,
-      h2,
-      h3,
-      h4,
-      p,
-      figure {
-        margin-top: 0;
-      }
-
-      h1,
-      h2,
-      h3,
-      h4 {
-        letter-spacing: -0.025em;
-        line-height: 1.15;
-      }
-
-      h1 {
-        max-width: 58rem;
-        margin-bottom: 1.5rem;
-        font-size: clamp(2.55rem, 8vw, 5.5rem);
-        font-weight: 750;
-      }
-
-      h2 {
-        margin-bottom: 1rem;
-        font-size: clamp(1.9rem, 4vw, 3rem);
-      }
-
-      h3 {
-        font-size: 1.35rem;
-      }
-
-      code {
-        padding: 0.1em 0.3em;
-        border-radius: 0.25rem;
-        background: #edf1f5;
-        color: var(--ink);
-        font-family: var(--mono);
-        font-size: 0.88em;
-      }
-
-      .shell {
-        width: min(100% - 2rem, 68rem);
-        margin-inline: auto;
-      }
-
-      .visually-hidden {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        padding: 0;
-        overflow: hidden;
-        clip: rect(0, 0, 0, 0);
-        white-space: nowrap;
-        border: 0;
-      }
-
-      .skip-link {
-        position: fixed;
-        z-index: 20;
-        top: 0.75rem;
-        left: 0.75rem;
-        padding: 0.65rem 0.9rem;
-        transform: translateY(-200%);
-        background: var(--ink);
-        color: #fff;
-        font-weight: 700;
-      }
-
-      .skip-link:focus {
-        transform: translateY(0);
-      }
-
-      .site-nav {
-        position: sticky;
-        z-index: 10;
-        top: 0;
-        border-bottom: 1px solid var(--border);
-        background: var(--surface);
-      }
-
-      .nav-inner {
-        display: flex;
-        width: min(100%, 72rem);
-        min-height: 3.8rem;
-        margin-inline: auto;
-        align-items: center;
-      }
-
-      .wordmark {
-        display: none;
-        color: var(--ink);
-        font-family: var(--mono);
-        font-weight: 800;
-        text-decoration: none;
-      }
-
-      .nav-scroll {
-        width: 100%;
-        overflow-x: auto;
-        scrollbar-width: thin;
-      }
-
-      .nav-links {
-        display: flex;
-        width: max-content;
-        min-width: 100%;
-        margin: 0;
-        padding: 0 0.75rem;
-        align-items: center;
-        justify-content: center;
-        gap: 0.15rem;
-        list-style: none;
-      }
-
-      .nav-links a {
-        display: flex;
-        min-height: 2.75rem;
-        padding: 0.65rem 0.5rem;
-        align-items: center;
-        color: var(--ink);
-        font-size: 0.76rem;
-        font-weight: 700;
-        text-decoration: none;
-        white-space: nowrap;
-      }
-
-      .nav-links a:hover {
-        color: var(--accent);
-      }
-
-      .nav-links .icon-link {
-        width: 2.5rem;
-        justify-content: center;
-      }
-
-      .icon-link svg,
-      .button svg {
-        width: 1.15rem;
-        height: 1.15rem;
-        fill: currentColor;
-      }
-
-      .hero {
-        padding-block: clamp(4.5rem, 12vw, 8rem) 4rem;
-      }
-
-      .hero-grid {
-        display: grid;
-        align-items: center;
-        gap: 2rem;
-      }
-
-      .hero-copy {
-        max-width: 46rem;
-        margin-bottom: 2rem;
-        color: var(--muted);
-        font-size: clamp(1.08rem, 2.6vw, 1.35rem);
-      }
-
-      .hero-actions {
-        display: flex;
-        margin-bottom: 0;
-        flex-wrap: wrap;
-        gap: 0.75rem;
-      }
-
-      .button {
-        display: inline-flex;
-        min-height: 2.9rem;
-        padding: 0.7rem 1rem;
-        border: 1px solid var(--border);
-        border-radius: 0.3rem;
-        align-items: center;
-        justify-content: center;
-        gap: 0.5rem;
-        font-weight: 750;
-        text-decoration: none;
-        transition:
-          border-color 150ms ease,
-          background-color 150ms ease,
-          color 150ms ease;
-      }
-
-      .button-primary {
-        border-color: var(--accent);
-        background: var(--accent);
-        color: #fff;
-      }
-
-      .button-primary:hover {
-        border-color: var(--accent-dark);
-        background: var(--accent-dark);
-        color: #fff;
-      }
-
-      .button-secondary {
-        background: var(--surface);
-        color: var(--ink);
-      }
-
-      .button-secondary:hover {
-        border-color: var(--accent);
-        color: var(--accent-dark);
-      }
-
-      .section {
-        padding-block: clamp(4.5rem, 10vw, 7rem);
-        scroll-margin-top: 3.5rem;
-      }
-
-      .section h2 {
-        margin-bottom: clamp(2.25rem, 6vw, 3.5rem);
-      }
-
-      .section-band {
-        border-block: 1px solid var(--border);
-        background: var(--surface);
-      }
-
-      .project-grid,
-      .contribution-grid,
-      .highlight-grid {
-        display: grid;
-        gap: 1rem;
-      }
-
-      .project-card,
-      .contribution-card {
-        border: 1px solid var(--border);
-        border-radius: 0.35rem;
-        background: var(--surface);
-      }
-
-      .project-card {
-        display: flex;
-        min-width: 0;
-        padding: clamp(1.25rem, 4vw, 2rem);
-        flex-direction: column;
-        transition: border-color 150ms ease;
-      }
-
-      .project-card:hover {
-        border-color: #9eb8e9;
-      }
-
-      .project-card h3 {
-        margin-bottom: 0.9rem;
-        font-family: var(--mono);
-        overflow-wrap: anywhere;
-      }
-
-      .project-card > p {
-        color: var(--muted);
-      }
-
-      .tags {
-        display: block;
-        margin: auto 0 0;
-        padding: 1rem 0 0;
-        color: #29466f;
-        font-family: var(--mono);
-        font-size: 0.76rem;
-        list-style: none;
-      }
-
-      .tags li {
-        display: inline;
-      }
-
-      .tags li:not(:last-child)::after {
-        content: " · ";
-        white-space: pre;
-      }
-
-      .contribution-card {
-        padding: clamp(1.25rem, 4vw, 1.75rem);
-        background: var(--background);
-      }
-
-      .contribution-card h3 {
-        margin-bottom: 0.75rem;
-        font-family: var(--mono);
-        font-size: 1.05rem;
-        overflow-wrap: anywhere;
-      }
-
-      .project-card h3 a,
-      .contribution-card h3 a {
-        color: var(--ink);
-      }
-
-      .contribution-card > p:last-child {
-        margin-bottom: 0;
-        color: var(--muted);
-      }
-
-      .status {
-        display: inline-block;
-        padding: 0.22rem 0.48rem;
-        border-radius: 0.2rem;
-        font-family: var(--mono);
-        font-size: 0.7rem;
-        font-weight: 800;
-        letter-spacing: 0.04em;
-        text-transform: uppercase;
-      }
-
-      .status-review {
-        background: var(--accent);
-        color: #fff;
-      }
-
-      .status-merged {
-        background: #dfe5ec;
-        color: #253950;
-      }
-
-      .highlight-grid {
-        margin-bottom: clamp(4rem, 9vw, 6rem);
-      }
-
-      .highlight {
-        padding-top: 1.5rem;
-        border-top: 1px solid var(--ink);
-      }
-
-      .highlight h3 {
-        margin-bottom: 0.8rem;
-      }
-
-      .highlight > p:last-child {
-        margin-bottom: 0;
-        color: var(--muted);
-      }
-
-      .chronology {
-        max-width: 54rem;
-      }
-
-      .chronology > h3 {
-        margin-bottom: 1.25rem;
-      }
-
-      .chronology ol {
-        margin: 0;
-        padding: 0;
-        border-top: 1px solid var(--border);
-        list-style: none;
-      }
-
-      .chronology li {
-        display: grid;
-        padding: 1.1rem 0;
-        border-bottom: 1px solid var(--border);
-        gap: 0.25rem 1.5rem;
-      }
-
-      .chronology p,
-      .chronology h4 {
-        margin-bottom: 0;
-      }
-
-      .chronology h4 {
-        font-size: 1rem;
-        letter-spacing: -0.01em;
-      }
-
-      .chronology li div p,
-      .chronology-date {
-        color: var(--muted);
-        font-size: 0.88rem;
-      }
-
-      .chronology-date {
-        font-family: var(--mono);
-      }
-
-      .about-grid {
-        max-width: 46rem;
-        margin-bottom: clamp(3rem, 7vw, 5rem);
-      }
-
-      .portrait {
-        width: min(100%, 28rem);
-      }
-
-      .portrait img,
-      .cat-gallery img {
-        width: 100%;
-        border-radius: 0.35rem;
-        object-fit: cover;
-      }
-
-      .portrait img {
-        aspect-ratio: 9 / 7;
-      }
-
-      .about-copy {
-        max-width: 39rem;
-      }
-
-      .about-copy p {
-        color: var(--muted);
-      }
-
-      .about-copy p:last-child {
-        margin-bottom: 0;
-      }
-
-      .about-lede {
-        color: var(--ink) !important;
-        font-size: clamp(1.2rem, 3vw, 1.55rem);
-        line-height: 1.5;
-      }
-
-      .cat-gallery {
-        display: grid;
-        gap: 1rem;
-      }
-
-      .cat-gallery figure {
-        margin-bottom: 0;
-      }
-
-      .cat-gallery img {
-        aspect-ratio: 3 / 4;
-      }
-
-      .cat-gallery figcaption {
-        padding-top: 0.55rem;
-        color: var(--ink);
-        font-family: var(--mono);
-        font-size: 0.8rem;
-        font-weight: 700;
-      }
-
-      .site-footer {
-        padding-block: 2rem;
-        border-top: 1px solid var(--border);
-        background: var(--background);
-      }
-
-      .footer-inner,
-      .site-footer ul {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 1rem;
-      }
-
-      .footer-inner {
-        justify-content: space-between;
-      }
-
-      .footer-inner p {
-        margin-bottom: 0;
-        color: var(--muted);
-        font-family: var(--mono);
-        font-size: 0.8rem;
-      }
-
-      .site-footer ul {
-        margin: 0;
-        padding: 0;
-        list-style: none;
-      }
-
-      .site-footer a {
-        color: var(--ink);
-        font-size: 0.9rem;
-        font-weight: 700;
-      }
-
-      @media (min-width: 36rem) {
-        .chronology li {
-          grid-template-columns: minmax(11rem, 0.8fr) 1.5fr;
-        }
-
-        .cat-gallery {
-          grid-template-columns: repeat(3, 1fr);
-        }
-      }
-
-      @media (min-width: 48rem) {
-        .shell {
-          width: min(100% - 3rem, 68rem);
-        }
-
-        .nav-inner {
-          padding-inline: 1.5rem;
-        }
-
-        .wordmark {
-          display: block;
-          margin-right: auto;
-          padding: 0.5rem;
-        }
-
-        .nav-scroll {
-          width: auto;
-          overflow: visible;
-        }
-
-        .nav-links {
-          min-width: 0;
-          padding: 0;
-          gap: 0.3rem;
-        }
-
-        .nav-links a {
-          padding-inline: 0.7rem;
-          font-size: 0.82rem;
-        }
-
-        .project-grid,
-        .contribution-grid {
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-
-        .hero-grid {
-          grid-template-columns: minmax(0, 1fr) clamp(16rem, 32vw, 24rem);
-          gap: clamp(2rem, 5vw, 4rem);
-        }
-
-        .hero-portrait {
-          width: 100%;
-          justify-self: end;
-        }
-      }
-
-      @media (min-width: 60rem) {
-        .highlight-grid {
-          grid-template-columns: repeat(3, minmax(0, 1fr));
-          gap: 2rem;
-        }
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        *,
-        *::before,
-        *::after {
-          scroll-behavior: auto !important;
-          transition-duration: 0.01ms !important;
-        }
-      }
-
-      @media print {
-        .site-nav,
-        .hero-actions,
-        .cat-gallery,
-        .site-footer {
-          display: none;
-        }
-
-        body,
-        .section-band,
-        .project-card,
-        .contribution-card {
-          background: #fff;
-        }
-
-        .section,
-        .hero {
-          padding-block: 2rem;
-        }
-      }
-    </style>
-  </head>
-  <body id="top" itemscope itemtype="https://schema.org/Person">
-    <a class="skip-link" href="#main-content">Skip to main content</a>
-    <meta itemprop="url" content="https://ju2tin.com/" />
-    <meta itemprop="jobTitle" content="Infrastructure and Software Engineer" />
-    <meta
-      itemprop="knowsAbout"
-      content="Infrastructure, software engineering, distributed systems, Go, Bazel, Kubernetes, Google Cloud Platform, Amazon Web Services"
-    />
-
-    <header class="site-header">
-      <nav class="site-nav" aria-label="Primary navigation">
-        <div class="nav-inner">
-          <a
-            class="wordmark"
-            href="#top"
-            aria-label="Justin Fernbaugh, back to top"
-            >JF</a
-          >
-          <div class="nav-scroll">
-            <ul class="nav-links">
-              <li><a href="#projects">Projects</a></li>
-              <li><a href="#contributions">Contributions</a></li>
-              <li><a href="#experience">Experience</a></li>
-              <li><a href="#about">About</a></li>
-              <li>
-                <a
-                  class="icon-link"
-                  itemprop="sameAs"
-                  href="https://github.com/justinswe"
-                  aria-label="Justin Fernbaugh on GitHub"
-                >
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path
-                      d="M12 .8a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.2.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0C17 5 18 5.3 18 5.3c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.8 5.4-5.5 5.7.4.4.8 1.1.8 2.2v3.2c0 .4.2.7.8.6A11.5 11.5 0 0 0 12 .8Z"
-                    />
-                  </svg>
-                  <span class="visually-hidden">GitHub</span>
-                </a>
-              </li>
-              <li>
-                <a
-                  class="icon-link"
-                  itemprop="sameAs"
-                  href="https://www.linkedin.com/in/justin-fernbaugh/"
-                  aria-label="Justin Fernbaugh on LinkedIn"
-                >
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path
-                      d="M5.3 7.9H1.7V22h3.6V7.9ZM3.5 2A2.1 2.1 0 1 0 3.5 6.2 2.1 2.1 0 0 0 3.5 2ZM22.3 13.9c0-4.3-2.3-6.3-5.4-6.3a4.7 4.7 0 0 0-4.2 2.3h-.1v-2H9.2V22h3.6v-7c0-1.8.3-3.6 2.6-3.6 2.2 0 2.3 2.1 2.3 3.7V22h3.6l1-8.1Z"
-                    />
-                  </svg>
-                  <span class="visually-hidden">LinkedIn</span>
-                </a>
-              </li>
-            </ul>
-          </div>
-        </div>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Justin Fernbaugh</title>
+    <meta name="author" content="Justin Fernbaugh">
+    <meta name="color-scheme" content="dark light">
+    <meta name="description" content="Projects, open source contributions, and writing by Justin Fernbaugh on Bazel, Go, build tooling, and cloud infrastructure.">
+    <link rel="canonical" href="https://ju2tin.com/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Justin Fernbaugh">
+    <meta property="og:title" content="Justin Fernbaugh">
+    <meta property="og:description" content="Projects, open source contributions, and writing by Justin Fernbaugh on Bazel, Go, build tooling, and cloud infrastructure.">
+    <meta property="og:url" content="https://ju2tin.com/">
+    <meta property="og:image" content="https://ju2tin.com/assets/v1/images/social-terminal.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="alternate" type="application/rss+xml" title="Justin Fernbaugh's blog" href="/blog/index.xml">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/v1/images/favicon-32x32.png">
+    <link rel="apple-touch-icon" href="/assets/v1/images/apple-touch-icon.png">
+    <link rel="preload" href="/assets/v1/fonts/go-mono.woff2" as="font" type="font/woff2" crossorigin>
+    <style>@font-face{font-family:go mono;src:url(/assets/v1/fonts/go-mono.woff2)format("woff2");font-display:swap}@font-face{font-family:go mono;font-weight:700;src:url(/assets/v1/fonts/go-mono-bold.woff2)format("woff2");font-display:swap}:root{color-scheme:light dark;--bg:light-dark(#fafafa,#15191f);--fg:light-dark(#101010,#dcdcdc);--bold:light-dark(#000,#fff);--dim:light-dark(#686868,#9a9a9a);--line:light-dark(#b0b0b0,#4a5058);--link:light-dark(#0b62b8,#5aa9f5);--green:#00c200;--active:light-dark(#007a08,#00c200);--yellow:light-dark(#7d6b00,#c7c400);--cyan:light-dark(#007c7e,#00c5c7);--blue:light-dark(#2744c7,#a7abf2);--red:light-dark(#b43c2a,#dd7975);--string:light-dark(#00750a,#58e790);--lh:1.5rem}*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{scroll-padding-block:var(--lh)calc(var(--lh) * 3)}body{background:var(--bg);color:var(--fg);font:1rem/var(--lh)go mono,Monaco,Menlo,Consolas,monospace;font-variant-ligatures:none}code,pre,b,h1,h2,h3{font:inherit}b,h1,h2,h3,strong,dt{color:var(--bold);font-weight:700}ul,ol{list-style:none}img{display:block}a{color:var(--link);text-underline-offset:.2em}a:hover,a:focus-visible{outline:2px solid transparent;background:var(--fg);color:var(--bg);text-decoration:none}.dim,time{color:var(--dim)}.skip{position:fixed;z-index:2;top:0;left:0;transform:translateY(-100%);background:var(--fg);color:var(--bg)}.skip:focus{transform:none}.status{position:fixed;z-index:1;right:0;bottom:0;left:0;display:flex;overflow:hidden;background:var(--green);color:#14191e;white-space:nowrap}.status nav{display:flex;margin-right:auto}.status a{padding-inline:0 1ch;color:inherit;text-decoration:none}.status a:hover,.status a:focus-visible{background:#14191e;color:var(--green)}.status nav a::after{content:" ";white-space:pre}.status [aria-current]::after{content:"*"}.status [aria-current]{font-weight:700}.column:last-child{padding-bottom:calc(var(--lh) * 2)}.pane{padding:0 2ch var(--lh)}.pane>*+*{margin-top:var(--lh)}.title{display:flex;overflow:hidden;margin-inline:-2ch;align-items:center;gap:1ch;color:var(--dim);font-weight:400;white-space:nowrap}.title::before,.title::after{content:"";height:1px;background:var(--line)}.title::before{width:1ch}.title::after{flex:1}main:not(:hover) .active>.title,.pane:hover>.title,.pane:focus-within>.title{color:var(--active)}main:not(:hover) .active>.title::before,main:not(:hover) .active>.title::after,.pane:hover>.title::before,.pane:hover>.title::after{background:var(--active)}.double{max-width:40ch;overflow-wrap:anywhere;font-size:2rem;line-height:calc(var(--lh) * 2);letter-spacing:-.02em;text-wrap:balance}.prompt{overflow-wrap:anywhere}.prompt+:not(header){margin-top:0!important}.user{color:var(--cyan)}.dir{color:var(--blue)}.branch,.error{color:var(--red)}.cursor{display:inline-block;width:1ch;height:1.2em;border:1px solid var(--fg);vertical-align:-.25em}.whois{max-width:78ch}.whois dt,.whois dd{display:inline}.whois dt{color:var(--dim);font-weight:400}.whatis li,.work,.posts li{max-width:78ch}.whatis li+li,.posts li+li{margin-top:var(--lh)}.whatis h3{white-space:nowrap}.whatis h3 span{font-weight:400}.try{color:var(--bold);overflow-wrap:anywhere}.try::before{content:"% ";color:var(--dim)}.log li{display:grid;grid-template-columns:11ch minmax(0,1fr)}.commits li{grid-template-columns:8ch minmax(0,1fr)}.sha{justify-self:start;align-self:start;color:var(--yellow)}.work dd{padding-left:2ch}.counts li{white-space:pre}.cats{display:flex;max-width:64ch;gap:1ch}.cats img{width:100%;height:auto;image-rendering:pixelated}.cats a{display:block}.cats a:hover,.cats a:focus-visible{outline:2px solid var(--green)}.markdown{max-width:78ch;overflow-wrap:break-word}.markdown>*+*{margin-top:var(--lh)}.markdown h2::before{content:"## ";color:var(--dim);font-weight:400}.markdown h3::before{content:"### ";color:var(--dim);font-weight:400}.markdown ul{padding-left:2ch;list-style:"- "}.markdown ol{padding-left:4ch;list-style:decimal}.markdown li::marker{color:var(--dim)}.markdown li>*+:is(p,pre,.highlight),.markdown blockquote>*+*{margin-top:var(--lh)}.markdown blockquote{position:relative;padding-left:2ch;color:var(--dim)}.markdown blockquote::before{content:">";position:absolute;left:0}.markdown :not(pre)>code{color:var(--bold);overflow-wrap:anywhere}.markdown :not(pre)>code::before,.markdown :not(pre)>code::after{content:"`";color:var(--dim)}.markdown pre{white-space:pre-wrap;word-break:break-all}.markdown pre code::before{content:"```" attr(data-lang);display:block;color:var(--dim)}.markdown pre code::after{content:"```";display:block;color:var(--dim)}.markdown img{max-width:100%;height:auto}.markdown hr{border:0;border-top:1px solid var(--line)}.markdown table{display:block;overflow-x:auto;border-collapse:collapse}.markdown td code{white-space:nowrap}.markdown th,.markdown td{padding-inline:1ch;border:1px solid var(--line);text-align:left}.chroma [class^=k]{color:var(--bold);font-weight:700}.chroma [class^=s]{color:var(--string)}.chroma :is(.c,.c1,.cm){color:var(--dim)}.end{width:max-content;background:var(--fg);color:var(--bg)}#TableOfContents a::before{content:"## "}#TableOfContents a{color:var(--fg);text-decoration:none}#TableOfContents a:hover,#TableOfContents a:focus-visible{color:var(--bg)}@media(max-width:24rem){.status a{padding-inline:0}.status a:not([aria-current])::after{content:none}}@media(max-width:74.99rem){.contents{display:none}}@media(min-width:40rem){.whois{display:grid;grid-template-columns:34ch 1fr}.wide{grid-column:1/-1}.whatis li{display:grid;grid-template-columns:19ch minmax(0,1fr)}.posts li{display:grid;grid-template-columns:11ch minmax(0,1fr)}}@media(max-width:39.99rem){html{font-size:93.75%}.pane{padding-inline:1ch}.title{margin-inline:-1ch}.session,.clock{display:none}.status a{padding-block:.6rem}.status nav{width:100%;padding-left:1ch;flex-wrap:wrap;justify-content:space-between}.column:last-child{padding-bottom:calc(var(--lh) * 3)}}@media(min-width:75rem){main{display:grid;min-height:100vh;min-height:100dvh;grid-template-columns:minmax(0,82ch)minmax(0,1fr)}main:has(.side){grid-template-columns:minmax(0,90ch)minmax(0,1fr)}.column+.column{border-left:1px solid var(--line)}.side>:first-child{position:sticky;top:0}}</style>
+  	<meta name="generator" content="Hugo 0.173.1">
+</head>
+  <body itemscope itemtype="https://schema.org/Person">
+    <a class="skip" href="#main">Skip to main content</a>
+    <header class="status">
+      <a class="session" href="/" aria-label="Home">[ju2tin]</a>
+      <nav aria-label="Main">
+        <a href="/" aria-current="page">0:home</a>
+        <a href="/#projects">1:projects</a>
+        <a href="/#commits">2:commits</a>
+        <a href="/blog/">3:blog</a>
       </nav>
-
-      <div class="hero shell">
-        <div class="hero-grid">
-          <div>
-            <h1>
-              <span itemprop="name">Justin Fernbaugh</span>
-            </h1>
-            <p class="hero-copy">
-              I primarily work on infrastructure, software engineering, and
-              distributed systems, using Go, Bazel, Python, Kubernetes,
-              GCP, and AWS.
-            </p>
-            <div class="hero-actions">
-              <a class="button button-primary" href="#projects">Projects</a>
-              <a
-                class="button button-secondary"
-                href="https://github.com/justinswe"
-              >
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path
-                    d="M12 .8a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.2.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0C17 5 18 5.3 18 5.3c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.8 5.4-5.5 5.7.4.4.8 1.1.8 2.2v3.2c0 .4.2.7.8.6A11.5 11.5 0 0 0 12 .8Z"
-                  />
-                </svg>
-                GitHub
-              </a>
-              <a
-                class="button button-secondary"
-                href="https://www.linkedin.com/in/justin-fernbaugh/"
-              >
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path
-                    d="M5.3 7.9H1.7V22h3.6V7.9ZM3.5 2A2.1 2.1 0 1 0 3.5 6.2 2.1 2.1 0 0 0 3.5 2ZM22.3 13.9c0-4.3-2.3-6.3-5.4-6.3a4.7 4.7 0 0 0-4.2 2.3h-.1v-2H9.2V22h3.6v-7c0-1.8.3-3.6 2.6-3.6 2.2 0 2.3 2.1 2.3 3.7V22h3.6l1-8.1Z"
-                  />
-                </svg>
-                LinkedIn
-              </a>
-            </div>
-          </div>
-
-          <picture class="portrait hero-portrait">
-            <source
-              type="image/avif"
-              srcset="
-                assets/v1/images/justin-240.avif 240w,
-                assets/v1/images/justin-348.avif 348w,
-                assets/v1/images/justin-768.avif 768w
-              "
-              sizes="(min-width: 75rem) 24rem, (min-width: 48rem) 32vw, calc(100vw - 2rem)"
-            />
-            <source
-              type="image/webp"
-              srcset="
-                assets/v1/images/justin-240.webp 240w,
-                assets/v1/images/justin-348.webp 348w,
-                assets/v1/images/justin-768.webp 768w
-              "
-              sizes="(min-width: 75rem) 24rem, (min-width: 48rem) 32vw, calc(100vw - 2rem)"
-            />
-            <img
-              src="assets/v1/images/justin-768.jpg"
-              srcset="
-                assets/v1/images/justin-240.jpg 240w,
-                assets/v1/images/justin-348.jpg 348w,
-                assets/v1/images/justin-768.jpg 768w
-              "
-              sizes="(min-width: 75rem) 24rem, (min-width: 48rem) 32vw, calc(100vw - 2rem)"
-              width="768"
-              height="597"
-              fetchpriority="high"
-              decoding="async"
-              alt="Portrait of Justin Fernbaugh"
-            />
-          </picture>
-        </div>
-      </div>
+      <span class="clock">"ju2tin.com" 26-Dec-26</span>
     </header>
+    <main id="main">
+<div class="column">
+  <section class="pane active" aria-labelledby="justin">
+    <p class="title" aria-hidden="true">justin</p>
+    <h1 class="double" id="justin" itemprop="name">Justin Fernbaugh</h1>
+    <p class="prompt"><span aria-hidden="true"><span class="user">justin</span> <span class="dir">~</span> % </span><b>whois justin</b></p>
 
-    <main id="main-content">
-      <section
-        id="projects"
-        class="section shell"
-        aria-labelledby="projects-title"
-      >
-        <h2 id="projects-title">Projects</h2>
+    <dl class="whois">
+      <div><dt>Name:</dt> <dd>Justin Fernbaugh</dd></div>
+      <div><dt>Location:</dt> <dd>Portland, Oregon</dd></div>
+      <div><dt>GitHub:</dt> <dd><a itemprop="sameAs" href="https://github.com/justinswe">justinswe</a></dd></div>
+      <div><dt>LinkedIn:</dt> <dd><a itemprop="sameAs" href="https://www.linkedin.com/in/justin-fernbaugh/">justin-fernbaugh</a></dd></div>
+      <div class="wide"><dt>About:</dt> <dd>Infrastructure and developer tools. Author of fast-cli and rules_cloudrun, and a contributor to Bazel.</dd></div>
+    </dl>
+  </section>
 
-        <div class="project-grid">
-          <article class="project-card">
-            <h3>
-              <a href="https://github.com/justinswe/rules_cloudrun"
-                >rules_cloudrun</a
-              >
-            </h3>
-            <p>
-              Bazel rules for Cloud Run. They validate inputs, generate typed
-              manifests, and deploy digest-pinned services, jobs, and worker
-              pools.
-            </p>
-            <ul class="tags" aria-label="Technologies used">
-              <li>Bazel</li>
-              <li>Starlark</li>
-              <li>Cloud Run</li>
-            </ul>
-          </article>
+  <section class="pane" id="projects" aria-labelledby="projects-title">
+    <h2 class="title" id="projects-title">projects</h2>
+    <p class="prompt"><span aria-hidden="true"><span class="user">justin</span> <span class="dir">~/src</span> % </span><b>whatis *</b></p>
 
-          <article class="project-card">
-            <h3>
-              <a href="https://github.com/justinswe/fast-cli">fast-cli</a>
-            </h3>
-            <p>
-              A command-line version of the fast.com speed test written in Go.
-              Perform no dependency headless network speed tests.
-            </p>
-            <ul class="tags" aria-label="Technologies used">
-              <li>Go</li>
-              <li>Bazel</li>
-              <li>CLI</li>
-              <li>Networking</li>
-            </ul>
-          </article>
-
-          <article class="project-card">
-            <h3><a href="https://github.com/justinswe/std">std</a></h3>
-            <p>
-              Reusable Go packages for command-line applications, including
-              stack-aware errors, graceful shutdown, and retries.
-            </p>
-            <ul class="tags" aria-label="Technologies used">
-              <li>Go</li>
-              <li>CLI</li>
-            </ul>
-          </article>
-
-          <article class="project-card">
-            <h3>
-              <a href="https://github.com/justinswe/DNS-Controller"
-                >DNS Controller</a
-              >
-            </h3>
-            <p>
-              A small Go service that watches my home network's public IP and
-              updates Cloudflare DNS records when it changes.
-            </p>
-            <ul class="tags" aria-label="Technologies used">
-              <li>Go</li>
-              <li>Cloudflare</li>
-              <li>DNS</li>
-            </ul>
-          </article>
+    <ul class="whatis">
+      <li>
+        <h3><a href="https://github.com/justinswe/fast-cli">fast-cli</a><span class="dim">(1)</span></h3>
+        <div>
+          <p>- the fast.com speed test as a single Go binary, with JSON output for scripts</p>
+          <p class="try"><code>curl -fsSL https://speedtest.ju2tin.dev | bash</code></p>
+          <p><span class="dim">see also</span> <a href="/blog/fast-cli/">Running fast.com speed tests from a terminal</a></p>
         </div>
-      </section>
-
-      <section
-        id="contributions"
-        class="section section-band"
-        aria-labelledby="contributions-title"
-      >
-        <div class="shell">
-          <h2 id="contributions-title">Contributions</h2>
-
-          <div class="contribution-grid">
-            <article class="contribution-card">
-              <p><span class="status status-merged">Merged</span></p>
-              <h3>
-                <a href="https://github.com/bazelbuild/bazel/pull/30852"
-                  >Bazel #30852</a
-                >
-              </h3>
-              <p>
-                Stops builds using
-                <code>--remote_download_outputs=toplevel</code> from re-fetching
-                outputs an earlier invocation had already downloaded.
-              </p>
-            </article>
-
-            <article class="contribution-card">
-              <p><span class="status status-merged">Merged</span></p>
-              <h3>
-                <a href="https://github.com/bazelbuild/bazel/pull/30959"
-                  >Bazel #30959</a
-                >
-              </h3>
-              <p>
-                Adds an opt-in parallel serialization path for
-                <code>bazel query --output=streamed_proto</code>, serializing
-                targets concurrently while preserving output order.
-              </p>
-            </article>
-
-            <article class="contribution-card">
-              <p><span class="status status-merged">Merged</span></p>
-              <h3>
-                <a href="https://github.com/bazelbuild/bazel/pull/29758"
-                  >Bazel #29758</a
-                >
-              </h3>
-              <p>
-                Fixes <code>exclusive-if-local</code> incorrectly limiting
-                concurrency when actions use remote execution.
-              </p>
-            </article>
-
-            <article class="contribution-card">
-              <p><span class="status status-merged">Merged</span></p>
-              <h3>
-                <a
-                  href="https://github.com/bazelbuild/bazel-central-registry/pull/7538"
-                  >Bazel Central Registry #7538</a
-                >
-              </h3>
-              <p>Restores Pigz compatibility with Bazel 9.</p>
-            </article>
-
-            <article class="contribution-card">
-              <p><span class="status status-merged">Merged</span></p>
-              <h3>
-                <a href="https://github.com/aspect-build/rules_js/pull/2313"
-                  >rules_js #2313</a
-                >
-              </h3>
-              <p>
-                Adds configurable directory and file permissions to JavaScript
-                image layers.
-              </p>
-            </article>
-
-            <article class="contribution-card">
-              <p><span class="status status-merged">Merged</span></p>
-              <h3>Sous Chefs PostgreSQL</h3>
-              <p>
-                <a href="https://github.com/sous-chefs/postgresql/pull/765"
-                  >#765</a
-                >
-                and
-                <a href="https://github.com/sous-chefs/postgresql/pull/767"
-                  >#767</a
-                >
-                correct multi-version package selection and OS-specific
-                PostgreSQL yum GPG key handling.
-              </p>
-            </article>
-          </div>
+      </li>
+      <li>
+        <h3><a href="https://github.com/justinswe/rules_cloudrun">rules_cloudrun</a><span class="dim">(7)</span></h3>
+        <div>
+          <p>- Bazel rules that validate Cloud Run configuration at build time and pin images by digest</p>
+          <p class="try"><code>bazel build //web:manifest.render</code></p>
         </div>
-      </section>
-
-      <section
-        id="experience"
-        class="section shell"
-        aria-labelledby="experience-title"
-      >
-        <h2 id="experience-title">Experience</h2>
-
-        <div class="highlight-grid">
-          <article class="highlight">
-            <h3>CI / CD</h3>
-            <p>
-              At Apex, I architected Bazel CI that reduced P50 build and test
-              time by 65%+, P90 by 80%, and P95 from 1h 25m to 25 minutes, with
-              P50 builds under four minutes across 9,000+ test targets. I also
-              designed OCI-compliant containers for Go, Java, TypeScript, and
-              Python.
-            </p>
-          </article>
-          <article class="highlight">
-            <h3>Scalability</h3>
-            <p>
-              I designed services and tooling for manifests, configuration, and
-              GitOps orchestration in a 26M+ line monorepo supporting 800+ daily
-              builds, 900+ applications and services, and thousands of
-              deployments each day.
-            </p>
-          </article>
-          <article class="highlight">
-            <h3>Multi-Region Systems</h3>
-            <p>
-              At the OSU Open Source Lab, I built infrastructure for hundreds of
-              clients and implemented multi-zone automatic PostgreSQL failover
-              serving over 150 organizations.
-            </p>
-          </article>
+      </li>
+      <li>
+        <h3><a href="https://github.com/justinswe/ynab-mcp">ynab-mcp</a><span class="dim">(8)</span></h3>
+        <div>
+          <p>- MCP server that answers questions about a YNAB budget in plain language</p>
         </div>
-
-        <div class="chronology">
-          <h3 id="chronology-title">Chronology</h3>
-          <ol>
-            <li>
-              <p class="chronology-date">
-                <time datetime="2024-11">Nov 2024</time> - Present
-              </p>
-              <div>
-                <h4>Platform Engineer</h4>
-                <p>Apex Fintech Solutions</p>
-              </div>
-            </li>
-            <li>
-              <p class="chronology-date">
-                <time datetime="2022-11">Nov 2022</time> -
-                <time datetime="2024-08">Aug 2024</time>
-              </p>
-              <div>
-                <h4>Systems Engineer</h4>
-                <p>Oregon State University Open Source Lab</p>
-              </div>
-            </li>
-            <li>
-              <p class="chronology-date">
-                <time datetime="2022-06">Jun 2022</time> -
-                <time datetime="2022-11">Nov 2022</time>
-              </p>
-              <div>
-                <h4>Software Engineer</h4>
-                <p>Lithia &amp; Driveway</p>
-              </div>
-            </li>
-            <li>
-              <p class="chronology-date">
-                <time datetime="2020">2020</time> -
-                <time datetime="2024">2024</time>
-              </p>
-              <div>
-                <h4>B.S. Computer Science</h4>
-                <p>
-                  Oregon State University, systems and distributed systems
-                  emphasis
-                </p>
-              </div>
-            </li>
-          </ol>
+      </li>
+      <li>
+        <h3><a href="https://github.com/justinswe/discord-mcp">discord-mcp</a><span class="dim">(8)</span></h3>
+        <div>
+          <p>- MCP server for Discord messages, search, and history, also usable as a Go package</p>
         </div>
-      </section>
-
-      <section
-        id="about"
-        class="section section-band"
-        aria-labelledby="about-title"
-      >
-        <div class="shell">
-          <h2 id="about-title">Based in Portland, Oregon.</h2>
-
-          <div class="about-grid">
-            <div class="about-copy">
-              <p class="about-lede">
-                I'm an infrastructure and software engineer interested in
-                distributed systems, build systems, cloud infrastructure, and
-                large-scale compute clusters.
-              </p>
-              <p>
-                Outside of work, I follow Formula 1, hike around the Pacific
-                Northwest, and run OSS projects in my homelab. I also share the
-                house with three cats (Fish, Milo, and Ramen) who are less
-                interested in reliable infrastructure.
-              </p>
-            </div>
-          </div>
-
-          <div class="cat-gallery">
-            <figure>
-              <picture>
-                <source
-                  type="image/avif"
-                  srcset="
-                    assets/v1/images/fish-320.avif 320w,
-                    assets/v1/images/fish-640.avif 640w
-                  "
-                  sizes="(min-width: 48rem) 21rem, calc(100vw - 2rem)"
-                />
-                <source
-                  type="image/webp"
-                  srcset="
-                    assets/v1/images/fish-320.webp 320w,
-                    assets/v1/images/fish-640.webp 640w
-                  "
-                  sizes="(min-width: 48rem) 21rem, calc(100vw - 2rem)"
-                />
-                <img
-                  src="assets/v1/images/fish-640.jpg"
-                  srcset="
-                    assets/v1/images/fish-320.jpg 320w,
-                    assets/v1/images/fish-640.jpg 640w
-                  "
-                  sizes="(min-width: 48rem) 21rem, calc(100vw - 2rem)"
-                  width="640"
-                  height="853"
-                  loading="lazy"
-                  decoding="async"
-                  alt="Fish, a white and tabby cat, sitting in a car seat wearing a harness"
-                />
-              </picture>
-              <figcaption>Fish</figcaption>
-            </figure>
-            <figure>
-              <picture>
-                <source
-                  type="image/avif"
-                  srcset="
-                    assets/v1/images/milo-320.avif 320w,
-                    assets/v1/images/milo-640.avif 640w
-                  "
-                  sizes="(min-width: 48rem) 21rem, calc(100vw - 2rem)"
-                />
-                <source
-                  type="image/webp"
-                  srcset="
-                    assets/v1/images/milo-320.webp 320w,
-                    assets/v1/images/milo-640.webp 640w
-                  "
-                  sizes="(min-width: 48rem) 21rem, calc(100vw - 2rem)"
-                />
-                <img
-                  src="assets/v1/images/milo-640.jpg"
-                  srcset="
-                    assets/v1/images/milo-320.jpg 320w,
-                    assets/v1/images/milo-640.jpg 640w
-                  "
-                  sizes="(min-width: 48rem) 21rem, calc(100vw - 2rem)"
-                  width="640"
-                  height="853"
-                  loading="lazy"
-                  decoding="async"
-                  alt="Milo, a gray tabby cat, resting with one paw draped over a cat bed"
-                />
-              </picture>
-              <figcaption>Milo</figcaption>
-            </figure>
-            <figure>
-              <picture>
-                <source
-                  type="image/avif"
-                  srcset="
-                    assets/v1/images/ramen-320.avif 320w,
-                    assets/v1/images/ramen-640.avif 640w
-                  "
-                  sizes="(min-width: 48rem) 21rem, calc(100vw - 2rem)"
-                />
-                <source
-                  type="image/webp"
-                  srcset="
-                    assets/v1/images/ramen-320.webp 320w,
-                    assets/v1/images/ramen-640.webp 640w
-                  "
-                  sizes="(min-width: 48rem) 21rem, calc(100vw - 2rem)"
-                />
-                <img
-                  src="assets/v1/images/ramen-640.jpg"
-                  srcset="
-                    assets/v1/images/ramen-320.jpg 320w,
-                    assets/v1/images/ramen-640.jpg 640w
-                  "
-                  sizes="(min-width: 48rem) 21rem, calc(100vw - 2rem)"
-                  width="640"
-                  height="853"
-                  loading="lazy"
-                  decoding="async"
-                  alt="Ramen, a black cat with green eyes, wearing a gray sweater on a cat tree"
-                />
-              </picture>
-              <figcaption>Ramen</figcaption>
-            </figure>
-          </div>
+      </li>
+      <li>
+        <h3><a href="https://github.com/justinswe/DNS-Controller">dns-controller</a><span class="dim">(8)</span></h3>
+        <div>
+          <p>- points Cloudflare DNS records at a home network&#39;s current public IP</p>
         </div>
-      </section>
+      </li>
+      <li>
+        <h3><a href="https://github.com/justinswe/std">std</a><span class="dim">(3)</span></h3>
+        <div>
+          <p>- Go packages for command-line tools, with stack-aware errors, graceful shutdown, and retries</p>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <section class="pane" aria-labelledby="work-title">
+    <h2 class="title" id="work-title">work</h2>
+    <p class="prompt"><span aria-hidden="true"><span class="user">justin</span> <span class="dir">~</span> % </span><b>cat work.txt</b></p>
+
+    <dl class="work">
+      <dt>Apex Fintech Solutions</dt>
+      <dd>Built scalable infrastructure for the Kubernetes platform, and authored the designs for core trading and platform services that allow fault-tolerant, high-availability deployments.</dd>
+      <dd>Architected CI systems that use remote execution across thousands of cores and tens of millions of Bazel targets.</dd>
+      <dt>Open Source Lab</dt>
+      <dd>Multi-zone PostgreSQL with automatic failover.</dd>
+    </dl>
+  </section>
+</div>
+
+<div class="column">
+  <section class="pane" aria-labelledby="blog-title">
+    <h2 class="title" id="blog-title">blog</h2>
+    <p class="prompt"><span aria-hidden="true"><span class="user">justin</span> <span class="dir">~/blog</span> % </span><b>head -5 posts.txt</b></p>
+
+    <ul class="log">
+      <li><time datetime="2026-12-26">2026-12-26</time> <a href="/blog/bazel-exclusive-if-local/">Fixing exclusive-if-local on remote execution</a></li>
+      <li><time datetime="2026-12-26">2026-12-26</time> <a href="/blog/fast-cli/">Running fast.com speed tests from a terminal</a></li>
+      <li><time datetime="2026-12-26">2026-12-26</time> <a href="/blog/bazel-parallel-streamed-proto/">Speeding up bazel query on large repos</a></li>
+    </ul>
+  </section>
+
+  <section class="pane" id="commits" aria-labelledby="commits-title">
+    <h2 class="title" id="commits-title">commits</h2>
+    <p class="prompt"><span aria-hidden="true"><span class="user">justin</span> <span class="dir">~</span> % </span><b>cat upstream.log</b></p>
+
+    <ul class="log commits">
+      <li>
+        <a class="sha" href="https://github.com/bazelbuild/bazel/commit/94776af">94776af</a>
+        <div>
+          <p>Fix exclusive-if-local limiting concurrency on remote exec <a href="https://github.com/bazelbuild/bazel/pull/29758">(#29758)</a></p>
+          <p class="dim">2026-11-05 bazelbuild/bazel <a href="/blog/bazel-exclusive-if-local/">read the post</a></p>
+        </div>
+      </li>
+      <li>
+        <a class="sha" href="https://github.com/bazelbuild/bazel/commit/2fc7f37">2fc7f37</a>
+        <div>
+          <p>Optimize streamed proto query with parallel serialization <a href="https://github.com/bazelbuild/bazel/pull/30959">(#30959)</a></p>
+          <p class="dim">2026-10-02 bazelbuild/bazel <a href="/blog/bazel-parallel-streamed-proto/">read the post</a></p>
+        </div>
+      </li>
+      <li>
+        <a class="sha" href="https://github.com/bazelbuild/bazel/commit/0f5e81d">0f5e81d</a>
+        <div>
+          <p>Check previous build&#39;s toplevel outputs in shouldTrustMetadata <a href="https://github.com/bazelbuild/bazel/pull/30852">(#30852)</a></p>
+          <p class="dim">2026-08-27 bazelbuild/bazel</p>
+        </div>
+      </li>
+      <li>
+        <a class="sha" href="https://github.com/bazelbuild/bazel-central-registry/commit/3de668f">3de668f</a>
+        <div>
+          <p>pigz@8.bcr.1 for Bazel 9 Compatability <a href="https://github.com/bazelbuild/bazel-central-registry/pull/7538">(#7538)</a></p>
+          <p class="dim">2026-02-15 bazelbuild/bazel-central-registry</p>
+        </div>
+      </li>
+      <li>
+        <a class="sha" href="https://github.com/aspect-build/rules_js/commit/d5e8479">d5e8479</a>
+        <div>
+          <p>feat: js_image_layer allow configurable directory/file permissions <a href="https://github.com/aspect-build/rules_js/pull/2313">(#2313)</a></p>
+          <p class="dim">2025-08-18 aspect-build/rules_js</p>
+        </div>
+      </li>
+      <li>
+        <a class="sha" href="https://github.com/sous-chefs/postgresql/commit/ab478ef">ab478ef</a>
+        <div>
+          <p>Fix library/helpers.rb pulling different package names with multiple PG installations <a href="https://github.com/sous-chefs/postgresql/pull/765">(#765)</a></p>
+          <p class="dim">2024-01-24 sous-chefs/postgresql</p>
+        </div>
+      </li>
+      <li>
+        <a class="sha" href="https://github.com/sous-chefs/postgresql/commit/5ec5681">5ec5681</a>
+        <div>
+          <p>Update yum GPG file location <a href="https://github.com/sous-chefs/postgresql/pull/767">(#767)</a></p>
+          <p class="dim">2024-01-05 sous-chefs/postgresql</p>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <section class="pane" aria-labelledby="cats-title">
+    <h2 class="title" id="cats-title">cats</h2>
+    <p class="prompt"><span aria-hidden="true"><span class="user">justin</span> <span class="dir">~/cats</span> % </span><b>cat fish milo ramen</b></p>
+
+    <ul class="cats">
+      <li><a href="/assets/v1/images/fish-640.jpg"><img src="/assets/v1/images/fish-sixel.png" width="200" height="200" alt="Fish, a white and tabby cat, sitting in a car seat wearing a harness" loading="lazy"></a></li>
+      <li><a href="/assets/v1/images/milo-640.jpg"><img src="/assets/v1/images/milo-sixel.png" width="200" height="200" alt="Milo, a gray tabby cat, resting with one paw draped over a cat bed" loading="lazy"></a></li>
+      <li><a href="/assets/v1/images/ramen-640.jpg"><img src="/assets/v1/images/ramen-sixel.png" width="200" height="200" alt="Ramen, a black cat with green eyes, wearing a gray sweater on a cat tree" loading="lazy"></a></li>
+    </ul>
+    <p>Three cats, less interested in reliable infrastructure.</p>
+    <p class="prompt" aria-hidden="true"><span class="user">justin</span> <span class="dir">~/cats</span> % <span class="cursor"></span></p>
+  </section>
+</div>
+
     </main>
-
-    <footer class="site-footer">
-      <div class="shell footer-inner">
-        <p>© 2026 Justin Fernbaugh</p>
-        <ul>
-          <li><a href="https://github.com/justinswe">GitHub</a></li>
-          <li>
-            <a href="https://www.linkedin.com/in/justin-fernbaugh/">LinkedIn</a>
-          </li>
-        </ul>
-      </div>
-    </footer>
   </body>
 </html>

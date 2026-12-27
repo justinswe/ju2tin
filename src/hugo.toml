@@ -1,0 +1,26 @@
+baseURL = "https://ju2tin.com/"
+locale = "en-US"
+title = "Justin Fernbaugh"
+publishDir = ".."
+disableKinds = ["taxonomy"]
+
+[taxonomies]
+tag = "tags"
+
+[permalinks.term]
+tags = "/blog/tag/:slug/"
+
+[outputs]
+home = ["html"]
+section = ["html", "rss"]
+term = ["html"]
+
+[params]
+github = "https://github.com/justinswe"
+linkedin = "https://www.linkedin.com/in/justin-fernbaugh/"
+
+[markup.highlight]
+noClasses = false
+
+[markup.tableOfContents]
+endLevel = 2

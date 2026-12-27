@@ -1,0 +1,39 @@
+{{ define "main" }}
+{{- if or .Date.IsZero (not .Description) }}{{ errorf "%s needs a date and a description" .File.Path }}{{ end }}
+{{- $name := .File.ContentBaseName }}{{ $file := printf "%s.md" $name }}
+<div class="column">
+  <article class="pane active">
+    <p class="title" aria-hidden="true">{{ $file }}</p>
+    {{ partial "prompt.html" (dict "dir" "~/blog" "cmd" (printf "less %s" $file)) }}
+    <header>
+      <h1 class="double">{{ .Title }}</h1>
+      <p class="dim">Justin Fernbaugh, <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time></p>
+      {{- with .GetTerms "tags" }}
+      <p class="dim">tags: [{{ range $i, $t := . }}{{ if $i }}, {{ end }}<a href="{{ .RelPermalink }}">{{ .Data.Term }}</a>{{ end }}]</p>
+      {{- end }}
+    </header>
+    <div class="markdown">{{ .Content }}</div>
+    <p class="end">(END)</p>
+  </article>
+</div>
+<div class="column side">
+  {{- if in (string .TableOfContents) "<a " }}
+  <section class="pane contents" aria-labelledby="toc-title">
+    <h2 class="title" id="toc-title">contents</h2>
+    {{ partial "prompt.html" (dict "dir" "~/blog" "cmd" (printf "grep '^## ' %s" $file)) }}
+    {{ .TableOfContents }}
+  </section>
+  {{- end }}
+  {{- with first 5 (complement (slice .) (where site.RegularPages "Section" "blog")) }}
+  <section class="pane" aria-labelledby="more-title">
+    <h2 class="title" id="more-title">more posts</h2>
+    {{ partial "prompt.html" (dict "dir" "~/blog" "cmd" (printf "grep -v %s posts.txt" $name)) }}
+    <ul class="log">
+      {{- range . }}
+      <li><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time> <a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+      {{- end }}
+    </ul>
+  </section>
+  {{- end }}
+</div>
+{{ end }}

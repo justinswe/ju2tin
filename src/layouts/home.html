@@ -1,0 +1,92 @@
+{{ define "main" }}
+<div class="column">
+  <section class="pane active" aria-labelledby="justin">
+    <p class="title" aria-hidden="true">justin</p>
+    <h1 class="double" id="justin" itemprop="name">Justin Fernbaugh</h1>
+    {{ partial "prompt.html" (dict "dir" "~" "cmd" "whois justin") }}
+    <dl class="whois">
+      <div><dt>Name:</dt> <dd>Justin Fernbaugh</dd></div>
+      <div><dt>Location:</dt> <dd>Portland, Oregon</dd></div>
+      <div><dt>GitHub:</dt> <dd><a itemprop="sameAs" href="{{ site.Params.github }}">justinswe</a></dd></div>
+      <div><dt>LinkedIn:</dt> <dd><a itemprop="sameAs" href="{{ site.Params.linkedin }}">justin-fernbaugh</a></dd></div>
+      <div class="wide"><dt>About:</dt> <dd>Infrastructure and developer tools. Author of fast-cli and rules_cloudrun, and a contributor to Bazel.</dd></div>
+    </dl>
+  </section>
+
+  <section class="pane" id="projects" aria-labelledby="projects-title">
+    <h2 class="title" id="projects-title">projects</h2>
+    {{ partial "prompt.html" (dict "dir" "~/src" "cmd" "whatis *") }}
+    <ul class="whatis">
+      {{- range hugo.Data.projects }}
+      <li>
+        <h3><a href="{{ .url }}">{{ .name }}</a><span class="dim">({{ .section }})</span></h3>
+        <div>
+          <p>- {{ .about }}</p>
+          {{- with .try }}
+          <p class="try"><code>{{ . }}</code></p>
+          {{- end }}
+          {{- with .post }}{{ with site.GetPage . }}
+          <p><span class="dim">see also</span> <a href="{{ .RelPermalink }}">{{ .Title }}</a></p>
+          {{- end }}{{ end }}
+        </div>
+      </li>
+      {{- end }}
+    </ul>
+  </section>
+
+  <section class="pane" aria-labelledby="work-title">
+    <h2 class="title" id="work-title">work</h2>
+    {{ partial "prompt.html" (dict "dir" "~" "cmd" "cat work.txt") }}
+    <dl class="work">
+      <dt>Apex Fintech Solutions</dt>
+      <dd>Built scalable infrastructure for the Kubernetes platform, and authored the designs for core trading and platform services that allow fault-tolerant, high-availability deployments.</dd>
+      <dd>Architected CI systems that use remote execution across thousands of cores and tens of millions of Bazel targets.</dd>
+      <dt>Open Source Lab</dt>
+      <dd>Multi-zone PostgreSQL with automatic failover.</dd>
+    </dl>
+  </section>
+</div>
+
+<div class="column">
+  <section class="pane" aria-labelledby="blog-title">
+    <h2 class="title" id="blog-title">blog</h2>
+    {{ partial "prompt.html" (dict "dir" "~/blog" "cmd" "head -5 posts.txt") }}
+    <ul class="log">
+      {{- range first 5 (where site.RegularPages "Section" "blog") }}
+      <li><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time> <a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+      {{- end }}
+    </ul>
+  </section>
+
+  <section class="pane" id="commits" aria-labelledby="commits-title">
+    <h2 class="title" id="commits-title">commits</h2>
+    {{ partial "prompt.html" (dict "dir" "~" "cmd" "cat upstream.log") }}
+    <ul class="log commits">
+      {{- range hugo.Data.commits }}
+      <li>
+        <a class="sha" href="https://github.com/{{ .repo }}/commit/{{ .sha }}">{{ .sha }}</a>
+        <div>
+          <p>{{ .subject }} <a href="https://github.com/{{ .repo }}/pull/{{ .pr }}">(#{{ .pr }})</a></p>
+          <p class="dim">{{ time.Format "2006-01-02" .date }} {{ .repo }}{{ with .post }}{{ with site.GetPage . }} <a href="{{ .RelPermalink }}">read the post</a>{{ end }}{{ end }}</p>
+        </div>
+      </li>
+      {{- end }}
+    </ul>
+  </section>
+
+  <section class="pane" aria-labelledby="cats-title">
+    <h2 class="title" id="cats-title">cats</h2>
+    {{ partial "prompt.html" (dict "dir" "~/cats" "cmd" "cat fish milo ramen") }}
+    <ul class="cats">
+      {{- range slice
+        (dict "name" "fish" "alt" "Fish, a white and tabby cat, sitting in a car seat wearing a harness")
+        (dict "name" "milo" "alt" "Milo, a gray tabby cat, resting with one paw draped over a cat bed")
+        (dict "name" "ramen" "alt" "Ramen, a black cat with green eyes, wearing a gray sweater on a cat tree") }}
+      <li><a href="/assets/v1/images/{{ .name }}-640.jpg"><img src="/assets/v1/images/{{ .name }}-sixel.png" width="200" height="200" alt="{{ .alt }}" loading="lazy"></a></li>
+      {{- end }}
+    </ul>
+    <p>Three cats, less interested in reliable infrastructure.</p>
+    <p class="prompt" aria-hidden="true"><span class="user">justin</span> <span class="dir">~/cats</span> % <span class="cursor"></span></p>
+  </section>
+</div>
+{{ end }}

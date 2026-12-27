@@ -1,0 +1,2 @@
+{{- /* Prints a shell prompt and a command. Takes dir, cmd, and an optional branch. */ -}}
+<p class="prompt"><span aria-hidden="true"><span class="user">justin</span> <span class="dir">{{ .dir }}</span> {{ with .branch }}<span class="branch">({{ . }})</span> {{ end }}% </span><b>{{ .cmd }}</b></p>
