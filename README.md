@@ -30,6 +30,8 @@ Source for https://ju2tin.com. [Hugo](https://gohugo.io) builds the pages from `
 
 3. Commit the Markdown and the built files together.
 
+When you change a published post, set `lastmod` in the front matter to the new date.
+
 Add `draft: true` to the front matter to keep a post out of the build. Its Markdown is still public in this repository.
 
 Hugo does not delete old output. After removing or renaming a post, delete `blog/` and build again.
@@ -39,7 +41,7 @@ Hugo does not delete old output. After removing or renaming a post, delete `blog
 - Projects: `src/data/projects.yaml`
 - Upstream commits: `src/data/commits.yaml`
 - GitHub and LinkedIn addresses: `src/hugo.toml`
-- Page descriptions: `_index.md` in `src/content/` and `src/content/blog/`
+- Browser titles and page descriptions: `_index.md` in `src/content/` and `src/content/blog/`
 - Everything else: `src/layouts/home.html`
 
 ## Design

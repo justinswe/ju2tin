@@ -10,11 +10,11 @@
 		
 		
 		
-			<lastBuildDate>Sat, 26 Dec 2026 00:00:00 +0000</lastBuildDate>
+			<lastBuildDate>Wed, 30 Dec 2026 00:00:00 +0000</lastBuildDate>
 		
 			<atom:link href="https://ju2tin.com/blog/index.xml" rel="self" type="application/rss+xml" />
 			<item>
-				<title>Fixing exclusive-if-local on remote execution</title>
+				<title>Fixing Bazel&#39;s exclusive-if-local on remote execution</title>
 				<link>https://ju2tin.com/blog/bazel-exclusive-if-local/</link>
 				<pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate>
 				<guid>https://ju2tin.com/blog/bazel-exclusive-if-local/</guid>

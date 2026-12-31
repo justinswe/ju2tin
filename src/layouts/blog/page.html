@@ -2,12 +2,14 @@
 {{- if or .Date.IsZero (not .Description) }}{{ errorf "%s needs a date and a description" .File.Path }}{{ end }}
 {{- $name := .File.ContentBaseName }}{{ $file := printf "%s.md" $name }}
 <div class="column">
-  <article class="pane active">
+  <article class="pane active" itemscope itemtype="https://schema.org/BlogPosting">
     <p class="title" aria-hidden="true">{{ $file }}</p>
     {{ partial "prompt.html" (dict "dir" "~/blog" "cmd" (printf "less %s" $file)) }}
     <header>
-      <h1 class="double">{{ .Title }}</h1>
-      <p class="dim">Justin Fernbaugh, <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time></p>
+      <meta itemprop="dateModified" content="{{ .Lastmod.Format "2006-01-02" }}">
+      <link itemprop="image" href="{{ "/assets/v1/images/social-terminal.png" | absURL }}">
+      <h1 class="double" itemprop="headline">{{ .Title }}</h1>
+      <p class="dim"><span itemprop="author" itemscope itemtype="https://schema.org/Person"><link itemprop="url" href="{{ site.Home.Permalink }}"><span itemprop="name">Justin Fernbaugh</span></span>, <time itemprop="datePublished" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time></p>
       {{- with .GetTerms "tags" }}
       <p class="dim">tags: [{{ range $i, $t := . }}{{ if $i }}, {{ end }}<a href="{{ .RelPermalink }}">{{ .Data.Term }}</a>{{ end }}]</p>
       {{- end }}

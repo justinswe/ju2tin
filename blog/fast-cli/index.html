@@ -6,6 +6,7 @@
     <title>Running fast.com speed tests from a terminal | Justin Fernbaugh</title>
     <meta name="author" content="Justin Fernbaugh">
     <meta name="color-scheme" content="dark light">
+    <meta name="robots" content="max-image-preview:large">
     <meta name="description" content="I rewrote the fast.com speed test in Go, for machines that don&#39;t have a browser. This covers how it decides on the number of connections and when to stop.">
     <link rel="canonical" href="https://ju2tin.com/blog/fast-cli/">
     <meta property="og:type" content="article">
@@ -14,8 +15,12 @@
     <meta property="og:description" content="I rewrote the fast.com speed test in Go, for machines that don&#39;t have a browser. This covers how it decides on the number of connections and when to stop.">
     <meta property="og:url" content="https://ju2tin.com/blog/fast-cli/">
     <meta property="og:image" content="https://ju2tin.com/assets/v1/images/social-terminal.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The ju2tin.com home page, drawn as a terminal">
     <meta name="twitter:card" content="summary_large_image">
     <meta property="article:published_time" content="2026-12-26">
+    <meta property="article:modified_time" content="2026-12-26">
     <link rel="alternate" type="application/rss+xml" title="Justin Fernbaugh's blog" href="/blog/index.xml">
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/v1/images/favicon-32x32.png">
     <link rel="apple-touch-icon" href="/assets/v1/images/apple-touch-icon.png">
@@ -32,17 +37,20 @@
         <a href="/#commits">2:commits</a>
         <a href="/blog/" aria-current="true">3:blog</a>
       </nav>
-      <span class="clock">"ju2tin.com" 26-Dec-26</span>
+      <span class="clock">"ju2tin.com" 30-Dec-26</span>
     </header>
+    <!--email_off-->
     <main id="main">
 <div class="column">
-  <article class="pane active">
+  <article class="pane active" itemscope itemtype="https://schema.org/BlogPosting">
     <p class="title" aria-hidden="true">fast-cli.md</p>
     <p class="prompt"><span aria-hidden="true"><span class="user">justin</span> <span class="dir">~/blog</span> % </span><b>less fast-cli.md</b></p>
 
     <header>
-      <h1 class="double">Running fast.com speed tests from a terminal</h1>
-      <p class="dim">Justin Fernbaugh, <time datetime="2026-12-26">December 26, 2026</time></p>
+      <meta itemprop="dateModified" content="2026-12-26">
+      <link itemprop="image" href="https://ju2tin.com/assets/v1/images/social-terminal.png">
+      <h1 class="double" itemprop="headline">Running fast.com speed tests from a terminal</h1>
+      <p class="dim"><span itemprop="author" itemscope itemtype="https://schema.org/Person"><link itemprop="url" href="https://ju2tin.com/"><span itemprop="name">Justin Fernbaugh</span></span>, <time itemprop="datePublished" datetime="2026-12-26">December 26, 2026</time></p>
       <p class="dim">tags: [<a href="/blog/tag/go/">go</a>, <a href="/blog/tag/networking/">networking</a>, <a href="/blog/tag/cli/">cli</a>]</p>
     </header>
     <div class="markdown"><p><a href="https://fast.com">fast.com</a> tests a connection by downloading from Netflix&rsquo;s own servers. However, it needs a browser, which most servers don&rsquo;t have, so I wrote <a href="https://github.com/justinswe/fast-cli">fast-cli</a> to run the same measurement from a terminal:</p>
@@ -114,12 +122,13 @@
     <p class="prompt"><span aria-hidden="true"><span class="user">justin</span> <span class="dir">~/blog</span> % </span><b>grep -v fast-cli posts.txt</b></p>
 
     <ul class="log">
-      <li><time datetime="2026-12-26">2026-12-26</time> <a href="/blog/bazel-exclusive-if-local/">Fixing exclusive-if-local on remote execution</a></li>
+      <li><time datetime="2026-12-26">2026-12-26</time> <a href="/blog/bazel-exclusive-if-local/">Fixing Bazel&#39;s exclusive-if-local on remote execution</a></li>
       <li><time datetime="2026-12-26">2026-12-26</time> <a href="/blog/bazel-parallel-streamed-proto/">Speeding up bazel query on large repos</a></li>
     </ul>
   </section>
 </div>
 
     </main>
+    <!--/email_off-->
   </body>
 </html>

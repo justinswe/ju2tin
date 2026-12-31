@@ -10,6 +10,12 @@ tag = "tags"
 [permalinks.term]
 tags = "/blog/tag/:slug/"
 
+[cascade.sitemap]
+disable = true
+
+[cascade.target]
+kind = "term"
+
 [outputs]
 home = ["html"]
 section = ["html", "rss"]
