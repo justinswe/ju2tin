@@ -29,5 +29,8 @@
 /src/*
   X-Robots-Tag: noindex
 
+/blog/index.xml
+  X-Robots-Tag: noindex
+
 /assets/v1/*
   Cache-Control: public, max-age=31536000, immutable
