@@ -2,35 +2,14 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://ju2tin.com/blog/tag/bazel/</loc>
-    <lastmod>2026-12-26T00:00:00+00:00</lastmod>
-  </url><url>
     <loc>https://ju2tin.com/blog/</loc>
-    <lastmod>2026-12-26T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://ju2tin.com/blog/tag/cli/</loc>
-    <lastmod>2026-12-26T00:00:00+00:00</lastmod>
+    <lastmod>2026-12-30T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://ju2tin.com/blog/bazel-exclusive-if-local/</loc>
-    <lastmod>2026-12-26T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://ju2tin.com/blog/tag/go/</loc>
-    <lastmod>2026-12-26T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://ju2tin.com/blog/tag/java/</loc>
-    <lastmod>2026-12-26T00:00:00+00:00</lastmod>
+    <lastmod>2026-12-30T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://ju2tin.com/</loc>
-    <lastmod>2026-12-26T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://ju2tin.com/blog/tag/networking/</loc>
-    <lastmod>2026-12-26T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://ju2tin.com/blog/tag/open-source/</loc>
-    <lastmod>2026-12-26T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://ju2tin.com/blog/tag/remote-execution/</loc>
-    <lastmod>2026-12-26T00:00:00+00:00</lastmod>
+    <lastmod>2026-12-30T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://ju2tin.com/blog/fast-cli/</loc>
     <lastmod>2026-12-26T00:00:00+00:00</lastmod>

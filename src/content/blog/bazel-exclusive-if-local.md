@@ -1,6 +1,7 @@
 ---
-title: Fixing exclusive-if-local on remote execution
+title: Fixing Bazel's exclusive-if-local on remote execution
 date: 2026-12-26
+lastmod: 2026-12-30
 description: The exclusive-if-local tag is documented to run tests in parallel when they're remote. In practice it ran them one at a time, same as exclusive, so I opened a PR to fix it.
 tags: [bazel, java, remote-execution, open-source]
 ---
